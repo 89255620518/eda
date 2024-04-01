@@ -67,7 +67,7 @@ jobs:
             key: ${{ secrets.SSH_KEY }}
             script: |
               cd tyteda/
-              sudo docker-compose down -v
+              sudo docker-compose down
               sudo docker image rm ${{secrets.DOCKER_USERNAME }}/tyteda-backend
               sudo docker image rm ${{secrets.DOCKER_USERNAME }}/tyteda-frontend
               sudo docker pull ${{ secrets.DOCKER_USERNAME }}/tyteda-frontend:latest
