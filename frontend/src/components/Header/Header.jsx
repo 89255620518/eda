@@ -389,7 +389,7 @@ export default function Header({ isActive, setIsActive, token, handlePoiskCard, 
     };
 
     const handleCall = () => {
-        window.location.href = '+7(495)139-64-44';
+        window.location.href = '+7(968)091-55-53';
     };
 
     const [deliveryAddress, setDeliveryAddress] = useState(null);
@@ -714,7 +714,7 @@ export default function Header({ isActive, setIsActive, token, handlePoiskCard, 
                                                 </svg>
 
 
-                                                <p className={h.bottomContainer__phone__text} >8 (495) 139-64-44</p>
+                                                <p className={h.bottomContainer__phone__text} >+7 (968) 091-55-53</p>
 
                                             </div>
 
