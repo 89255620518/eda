@@ -714,7 +714,7 @@ export default function Header({ isActive, setIsActive, token, handlePoiskCard, 
                                                 </svg>
 
 
-                                                <p className={h.bottomContainer__phone__text} >+7 (968) 091-55-53</p>
+                                                <p className={h.bottomContainer__phone__text} >8 (968) 091-55-53</p>
 
                                             </div>
 
