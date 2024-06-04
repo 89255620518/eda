@@ -37,7 +37,7 @@ const  ComboObed = ({
 
                         <div className="comboInfotextInweight">
                             <p className="comboInfotextIn">{info.weight} г.</p>
-                            <p className="comboInfotextIn">{info.calories} л.</p>
+                            <p className="comboInfotextIn">{info.calories / 10} л.</p>
                         </div>
                     </div>
                     <div className={s.mycard__item__footer}>
