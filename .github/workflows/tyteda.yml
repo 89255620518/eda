@@ -41,10 +41,18 @@ jobs:
           echo '{
             "registry-mirrors": [
               "https://mirror.gcr.io",
-              "https://hub-mirror.c.163.com",
-              "https://docker.mirrors.ustc.edu.cn"
+              "https://public.ecr.aws",
+              "https://dockerhub.timeweb.cloud",
+              "https://cr.yandex/mirror",
+              "https://dh-mirror.gitverse.ru",
+              "https://dockerhub1.beget.com",
+              "https://noohub.ru",
+              "https://jockerhub.com",
+              "https://quay.io",
+              "https://registry.access.redhat.com",
+              "https://registry.redhat.io"
             ]
-          }' | sudo tee /etc/docker/daemon.json
+          }'  | sudo tee /etc/docker/daemon.json
           sudo systemctl restart docker
 
       - name: Login to Docker
@@ -78,7 +86,7 @@ jobs:
         with:
           host: ${{ secrets.HOST }}
           username: ${{ secrets.USERNAME }}
-          password: ${{ secrets.SSH_PASSWORD }}  
+          password: ${{ secrets.SSH_PASSWORD }}
           script: |
             cd tyteda/
             sudo docker-compose down

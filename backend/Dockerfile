@@ -1,11 +1,13 @@
-# backend Dockerfile
 FROM python:3.8-slim
 
+# Устанавливаем рабочую директорию
 WORKDIR /app
 
-COPY requirements.txt /app
+# Копируем локально установленные зависимости
+COPY ./venv/lib/python3.8/site-packages /usr/local/lib/python3.8/site-packages
 
-RUN pip3 install --upgrade pip && pip3 install -r ./requirements.txt --no-cache-dir
+# Копируем остальные файлы
+COPY . .
 
-COPY ./ /app
-CMD ["gunicorn", "tyteda.wsgi:application", "--bind", "0:8000"]
+# Запускаем приложение
+CMD ["python", "app.py"]

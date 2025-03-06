@@ -1,18 +1,20 @@
-# frontend Dockerfile
+# Используем образ Node.js с Alpine
 FROM node:19.8.1-alpine as build
 
+# Устанавливаем рабочую директорию
 WORKDIR /app
 
-COPY package*.json ./
+# Копируем локально установленные зависимости
+COPY node_modules ./node_modules
 
-RUN npm install
-
+# Копируем остальной код
 COPY . .
 
+# Строим приложение
 RUN npm run build
 
-CMD cp -r build result_build
+# Открываем порты
+EXPOSE 3000
 
-ENV NODE_ENV=production
-
+# Запускаем приложение
 CMD ["npm", "start"]
