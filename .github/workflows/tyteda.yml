@@ -35,8 +35,7 @@ jobs:
         with:
           host: ${{ secrets.HOST }}
           username: ${{ secrets.USERNAME }}
-          password: ${{ secrets.PASSPHRASE }}
-          key: ${{ secrets.SSH_KEY }}
+          password: ${{ secrets.SSH_PASSWORD }}  
           script: |
             cd tyteda/
             # Останавливаем текущие контейнеры и удаляем их (если это необходимо)
@@ -51,7 +50,7 @@ jobs:
             npm install
             npm run build
             npm start &
-          
+
   send_message:
     name: Send message to Telegram
     runs-on: ubuntu-latest
