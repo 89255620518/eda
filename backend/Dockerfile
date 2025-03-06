@@ -4,11 +4,12 @@ FROM python:3.8-slim as backend
 WORKDIR /app
 
 # Устанавливаем зависимости
-COPY backend/requirements.txt .
+COPY ./backend/requirements.txt /app/
 RUN pip install --no-cache-dir -r requirements.txt
 
 # Копируем код приложения
-COPY backend/ .
+COPY ./backend /app
+
 
 # Запускаем приложение
-CMD ["python", "app.py"]
+CMD ["gunicorn", "tyteda.wsgi:application", "--bind", "0:8000"]
