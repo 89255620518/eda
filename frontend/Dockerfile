@@ -10,6 +10,7 @@ COPY . .
 
 RUN npm run build
 
+
 CMD cp -r build result_build
 
 ENV NODE_ENV=production
