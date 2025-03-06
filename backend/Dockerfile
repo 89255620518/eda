@@ -1,13 +1,14 @@
-FROM python:3.8-slim
+FROM python:3.8-slim as backend
 
 # Устанавливаем рабочую директорию
 WORKDIR /app
 
-# Копируем локально установленные зависимости
-COPY ./venv/lib/python3.8/site-packages /usr/local/lib/python3.8/site-packages
+# Устанавливаем зависимости
+COPY backend/requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
 
-# Копируем остальные файлы
-COPY . .
+# Копируем код приложения
+COPY backend/ .
 
 # Запускаем приложение
 CMD ["python", "app.py"]

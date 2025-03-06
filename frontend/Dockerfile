@@ -1,14 +1,16 @@
-# Используем образ Node.js с Alpine
-FROM node:19.8.1-alpine as build
+FROM node:19.8.1-alpine as frontend
 
 # Устанавливаем рабочую директорию
 WORKDIR /app
 
-# Копируем локально установленные зависимости
-COPY node_modules ./node_modules
+# Копируем package.json и package-lock.json (если есть)
+COPY frontend/package*.json ./
 
-# Копируем остальной код
-COPY . .
+# Устанавливаем зависимости
+RUN npm install
+
+# Копируем остальной код фронтенда
+COPY frontend/ .
 
 # Строим приложение
 RUN npm run build
