@@ -1,3 +1,4 @@
+# frontend Dockerfile
 FROM node:19.8.1-alpine as build
 
 WORKDIR /app
@@ -9,7 +10,6 @@ RUN npm install
 COPY . .
 
 RUN npm run build
-
 
 CMD cp -r build result_build
 
