@@ -1,15 +1,10 @@
-FROM python:3.8-slim as backend
+FROM python:3.8-slim
 
-# Устанавливаем рабочую директорию
 WORKDIR /app
 
-# Устанавливаем зависимости
-COPY ./backend/requirements.txt /app/
-RUN pip install --no-cache-dir -r requirements.txt
+COPY requirements.txt /app
 
-# Копируем код приложения
-COPY ./backend /app
+RUN pip3 install --upgrade pip && pip3 install -r ./requirements.txt --no-cache-dir
 
-
-# Запускаем приложение
+COPY ./ /app
 CMD ["gunicorn", "tyteda.wsgi:application", "--bind", "0:8000"]

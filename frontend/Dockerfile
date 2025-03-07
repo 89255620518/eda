@@ -1,22 +1,17 @@
-FROM node:19.8.1-alpine as frontend
+FROM node:19.8.1-alpine as build
 
-# Устанавливаем рабочую директорию
 WORKDIR /app
 
-# Копируем package.json и package-lock.json (если есть)
-COPY frontend/package*.json ./
+COPY package*.json ./
 
-# Устанавливаем зависимости
 RUN npm install
 
-# Копируем остальной код фронтенда
-COPY frontend/ .
+COPY . .
 
-# Строим приложение
 RUN npm run build
 
-# Открываем порты
-EXPOSE 3000
+CMD cp -r build result_build
 
-# Запускаем приложение
+ENV NODE_ENV=production
+
 CMD ["npm", "start"]
