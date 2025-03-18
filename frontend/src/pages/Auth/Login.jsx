@@ -49,7 +49,7 @@ export default function Login({ setToken, setIsActive, token }) {
         )
 
             .then(res => {
-                res.request.status == 200 ? navigate('/') : navigate('/login')
+                res.request.status === 200 ? navigate('/') : navigate('/login')
                 setIsActive(false)
                 localStorage.setItem('isAuthorized', 'true');
                 setToken(res.data.auth_token)

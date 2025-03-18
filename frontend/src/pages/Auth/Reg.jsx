@@ -33,9 +33,16 @@ export default function Reg() {
     const [errorLastName, setErrorLastName] = useState('');
 
 
-    const hanClickReg = () => {
+    const hanClickReg = (e) => {
 
-        // e.preventDefault()
+        e.preventDefault()
+
+        if (!Mail || !Password || !PasswordReap || !Name || !Surname || !Number) {
+            setError('Пожалуйста, заполните все поля.');
+            return;
+        }
+
+
         axios.post('https://tyteda.ru/api/users/', {
 
             phone: Number,
@@ -49,27 +56,42 @@ export default function Reg() {
 
             headers: {
                 'Content-Type': 'application/json',
-
             }
 
         })
 
             .then(res => {
 
-                res.request.status == 201 ? navigate('/login') : navigate('/register')
+                res.request.status === 201 ? navigate('/login') : navigate('/register')
 
             })
 
             .catch((err) => {
-                if (err.response.status === 400) {
-                    const errorResponse = err.response.data;
-                    setErrorEmail(errorResponse.email || null);
-                    setErrorPhone(errorResponse.phone || null);
-                    setErrorPassword(errorResponse.password || null);
-                    setErrorFirstName(errorResponse.first_name || null);
-                    setErrorLastName(errorResponse.last_name || null);
+                // if (err.response.status === 400) {
+                //     const errorResponse = err.response.data;
+                //     setErrorEmail(errorResponse.email || null);
+                //     setErrorPhone(errorResponse.phone || null);
+                //     setErrorPassword(errorResponse.password || null);
+                //     setErrorFirstName(errorResponse.first_name || null);
+                //     setErrorLastName(errorResponse.last_name || null);
+                // } else {
+                //     setError('Произошла неизвестная ошибка.');
+                // }
+                if (err.response) {
+                    // Обработка известных ошибок
+                    if (err.response.status === 400) {
+                        const errorResponse = err.response.data;
+                        setErrorEmail(errorResponse.email || null);
+                        setErrorPhone(errorResponse.phone || null);
+                        setErrorPassword(errorResponse.password || null);
+                        setErrorFirstName(errorResponse.first_name || null);
+                        setErrorLastName(errorResponse.last_name || null);
+                    } else {
+                        setError('Произошла неизвестная ошибка.');
+                    }
                 } else {
-                    setError('Произошла неизвестная ошибка.');
+                    // Обработка сетевых ошибок
+                    setError('Произошла ошибка сети или сервер недоступен.');
                 }
                 setmodal(false);
 
@@ -82,32 +104,21 @@ export default function Reg() {
     return (
 
         <section className={r.section__reg}>
-
-
             <div className={h.container}>
-
                 {modal ?
-
                     <div className={r.form__modal}>
                         <p>не правильно ввели данные или</p>
                         <p>пользователь с таким почтовым ящиком уже существует.</p>
                     </div>
-
                     :
-
                     ''
                 }
-
                 <form className={r.reg} onSubmit={hanClickReg}>
-
                     <p className={r.reg__title}>
                         Регистрация
                     </p>
-
                     <div className={r.reg__flex}>
-
                         <div className={r.reg__item}>
-
                             <div>
                                 <input type="text" className={r.reg__item__inp} placeholder='Почта'
 
@@ -117,7 +128,6 @@ export default function Reg() {
                                 />
                                 {errorEmail && <p style={{ color: 'red', fontSize: '12px', padding: '0 15px' }}>{errorEmail}</p>}
                             </div>
-
 
                             <div>
                                 <input type="password" className={r.reg__item__inp} placeholder='Пароль'
@@ -144,19 +154,15 @@ export default function Reg() {
 
                             <div>
                                 <input type="text" className={r.reg__item__inp} placeholder='Имя'
-
                                     value={Name}
                                     onChange={(event) => setName(event.target.value)}
-
                                 />
                                 {errorFirstName && <p style={{ color: 'red', fontSize: '12px', padding: '0 15px' }}>{errorFirstName}</p>}
                             </div>
                             <div>
                                 <input type="text" className={r.reg__item__inp} placeholder='Фамилия'
-
                                     value={Surname}
                                     onChange={(event) => setSurname(event.target.value)}
-
                                 />
                                 {errorLastName && <p style={{ color: 'red', fontSize: '12px', padding: '0 15px' }}>{errorLastName}</p>}
                             </div>
@@ -205,5 +211,4 @@ export default function Reg() {
         </section>
 
     )
-
 }

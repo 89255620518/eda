@@ -37,8 +37,6 @@ export default function Home({
 	handlePoiskCard,
 	isActivee,
 	setIsActivee
-
-
 }) {
 
 	let scrollWithOffset = (el) => {
@@ -115,16 +113,41 @@ export default function Home({
 	};
 
 
+	// function handleSelect(name) {
+	// 	const allId = ["hot_dishes", "first_dish", 'hot_snacks', 'salads', "side_dishes", 'pizza', 'burgers', 'dessert', 'drinks', 'khachapuri', 'paste', 'ossetian_pies', 'sauces', 'dishes_grill', 'rolls', 'beer_snacks', 'bread', 'wok']
+	// 	const target = document.getElementById(name);
+	// 	target.classList.add(s.Active)
+	// 	allId.map(el => {
+	// 		if (el !== name) {
+	// 			const target = document.getElementById(el);
+	// 			target.classList = [s.Form_select]
+	// 		}
+	// 	})
+	// }
+
 	function handleSelect(name) {
-		const allId = ["hot_dishes", "first_dish", 'hot_snacks', 'salads', "side_dishes", 'pizza', 'burgers', 'dessert', 'drinks', 'khachapuri', 'paste', 'ossetian_pies', 'sauces', 'dishes_grill', 'rolls', 'beer_snacks', 'bread', 'wok']
+		// Список всех ID для управления
+		const allId = [
+			"hot_dishes", "first_dish", "hot_snacks", "salads", 
+			"side_dishes", "pizza", "burgers", "dessert", 
+			"drinks", "khachapuri", "paste", "ossetian_pies", 
+			"sauces", "dishes_grill", "rolls", "beer_snacks", 
+			"bread", "wok"
+		];
+	
+		// Получаем целевой элемент по переданному имени
 		const target = document.getElementById(name);
-		target.classList.add(s.Active)
-		allId.map(el => {
-			if (el != name) {
-				const target = document.getElementById(el);
-				target.classList = [s.Form_select]
+		// Добавляем класс активного элемента
+		target.classList.add(s.Active);
+	
+		// Проходим по всем ID, чтобы сбросить классы для невыбранных элементов
+		allId.forEach(el => {
+			if (el !== name) {
+				const nonTarget = document.getElementById(el);
+				// Сбрасываем классы до класса по умолчанию
+				nonTarget.className = s.Form_select; // Используем className для сброса всех классов
 			}
-		})
+		});
 	}
 
 	return (

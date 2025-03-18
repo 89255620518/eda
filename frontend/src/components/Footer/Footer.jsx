@@ -67,8 +67,9 @@ function Footer() {
                   <img src={Mail} alt="svg" />
                   <Link
                     className={f.footer__info_item_mail_text}
-                    to="">
-
+                    to="mailto:info@tyteda.ru" target="_blank"
+                    rel="noreferrer">
+                      info@tyteda.ru
                   </Link>
                 </div>
 
@@ -79,7 +80,7 @@ function Footer() {
                 <p className={f.footer__info_item_title}>Наши проекты</p>
 
                 <div className={f.footer__info_port_imgs}>
-                  <Link to="https://frantsuz-club.ru/">
+                  <Link to="https://frantsuz-club.ru/" target="_blank">
                     <img
                       src={img2}
                       alt="img"
@@ -87,7 +88,7 @@ function Footer() {
                     />
                   </Link>
 
-                  <Link to="https://шашландия.рф/">
+                  <Link to="https://шашландия.рф/" target="_blank">
                     <img
                       src={img1}
                       alt="img"
@@ -95,7 +96,7 @@ function Footer() {
                     />
                   </Link>
 
-                  <Link to="https://reiting.moscow/">
+                  <Link to="https://reiting.moscow/" target="_blank">
                     <img
                       src={Logo}
                       alt="img"
@@ -103,71 +104,7 @@ function Footer() {
                     />
                   </Link>
 
-                  <Link to="https://corp-pitanie.https://tyteda.ru/api/">
-                    <img
-                      src={img8}
-                      alt="img"
-                      className={f.footer__info_port_imgs_img}
-                    />
-                  </Link>
-
-                  <Link to="https://poyuvsegda.ru/">
-                    <img
-                      src={img9}
-                      alt="img"
-                      className={f.footer__info_port_imgs_img}
-                    />
-                  </Link>
-
-                  <Link to="https://comicadze.ru/">
-                    <img
-                      src={img5}
-                      alt="img"
-                      className={f.footer__info_port_imgs_img}
-                    />
-                  </Link>
-
-                  <Link to="https://wetop.ru/">
-                    <img
-                      src={img4}
-                      alt="img"
-                      className={f.footer__info_port_imgs_img}
-                    />
-                  </Link>
-
-                  <Link to="https://pominki-dostavka.ru/">
-                    <img
-                      src={img10}
-                      alt="img"
-                      className={f.footer__info_port_imgs_img}
-                    />
-                  </Link>
-
-                  <Link to="https://frantsuz.ru/">
-                    <img
-                      src={img3}
-                      alt="img"
-                      className={f.footer__info_port_imgs_img}
-                    />
-                  </Link>
-
-                  <Link to="">
-                    <img
-                      src={jur}
-                      alt="img"
-                      className={f.footer__info_port_imgs_img}
-                    />
-                  </Link>
-
-                  <Link to="">
-                    <img
-                      src={dal}
-                      alt="img"
-                      className={f.footer__info_port_imgs_img}
-                    />
-                  </Link>
-
-                  <Link to="">
+                  <Link to="" target="_blank">
                     <img
                       src={bill}
                       alt="img"
@@ -175,13 +112,77 @@ function Footer() {
                     />
                   </Link>
 
-                  <Link to="">
+                  <Link to="https://poyuvsegda.ru/" target="_blank">
+                    <img
+                      src={img9}
+                      alt="img"
+                      className={f.footer__info_port_imgs_img}
+                    />
+                  </Link>
+
+                  <Link to="https://comicadze.ru/" target="_blank">
+                    <img
+                      src={img5}
+                      alt="img"
+                      className={f.footer__info_port_imgs_img}
+                    />
+                  </Link>
+
+                  <Link to="https://wetop.ru/" target="_blank">
+                    <img
+                      src={img4}
+                      alt="img"
+                      className={f.footer__info_port_imgs_img}
+                    />
+                  </Link>
+
+                  <Link to="https://pominki-dostavka.ru/" target="_blank">
+                    <img
+                      src={img10}
+                      alt="img"
+                      className={f.footer__info_port_imgs_img}
+                    />
+                  </Link>
+
+                  <Link to="https://frantsuz.ru/" target="_blank">
+                    <img
+                      src={img3}
+                      alt="img"
+                      className={f.footer__info_port_imgs_img}
+                    />
+                  </Link>
+
+                  {/* <Link to="">
+                    <img
+                      src={jur}
+                      alt="img"
+                      className={f.footer__info_port_imgs_img}
+                    />
+                  </Link> */}
+
+                  <Link to="https://dali-khinkali.ru/" target="_blank">
+                    <img
+                      src={dal}
+                      alt="img"
+                      className={f.footer__info_port_imgs_img}
+                    />
+                  </Link>
+
+                  <Link to="https://corp-pitanie.https://tyteda.ru/api/" target="_blank">
+                    <img
+                      src={img8}
+                      alt="img"
+                      className={f.footer__info_port_imgs_img}
+                    />
+                  </Link>
+
+                  {/* <Link to="">
                     <img
                       src={hleb}
                       alt="img"
                       className={f.footer__info_port_imgs_img}
                     />
-                  </Link>
+                  </Link> */}
 
                 </div>
 

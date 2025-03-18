@@ -12,11 +12,11 @@
         width: 100%;
         margin: 0;
 
-        &__logo{
+        &__logo {
 
             @media screen and (max-width: 650px) {
-               max-width: 100%;
-               height: auto; 
+                max-width: 100%;
+                height: auto;
             }
 
         }
@@ -29,13 +29,14 @@
             margin: 0;
             text-align: left;
 
-            &:nth-child(2):hover{
+            &:nth-child(2):hover {
                 color: red;
                 cursor: pointer;
             }
+
             & img {
                 margin: 0;
-               
+
             }
 
             @media screen and (max-width: 650px) {
@@ -56,7 +57,7 @@
             @media screen and (max-width: 900px) {
                 flex-direction: column-reverse;
                 gap: 40px;
-                margin-top: 40px !important; 
+                margin-top: 40px !important;
             }
 
             &_item {
@@ -66,6 +67,14 @@
                 margin: 0;
                 text-align: left;
                 gap: 30px;
+                width: 50%;
+
+                @media (max-width: 500px) {
+                    width: 100%;
+                    display: flex;
+                    flex-direction: column;
+                    align-items: center;
+                }
 
                 &_title {
                     font-style: normal;
@@ -77,7 +86,7 @@
                     margin-bottom: 40px !important;
 
                     @media screen and (max-width: 900px) {
-                        text-align: left;
+                        text-align: center;
                         width: 100%;
                     }
                 }
@@ -94,6 +103,10 @@
                     color: #ffffff;
                     margin: 0;
                     margin-top: 80px;
+
+                    @media (max-width: 500px) {
+                        font-size: 12px;
+                    }
                 }
 
                 &_contacts {
@@ -109,9 +122,13 @@
                     @media screen and (max-width: 550px) {
                         gap: 20px;
                         width: 100%;
+                        display: flex;
+                        flex-direction: row;
+                        align-items: center;
+                        justify-content: center;
                     }
 
-                   
+
 
                     &_tel {
                         display: flex;
@@ -128,6 +145,10 @@
 
                             &:hover {
                                 color: rgba(0, 78, 58, 1);
+                            }
+
+                            @media (max-width:500px) {
+                                font-size: 12px;
                             }
                         }
                     }
@@ -179,6 +200,10 @@
                         &:hover {
                             color: rgba(0, 78, 58, 1);
                         }
+
+                        @media (max-width: 500px) {
+                            font-size: 12px;
+                        }
                     }
                 }
 
@@ -201,6 +226,10 @@
                         color: #ffffff;
                         white-space: pre-wrap;
                         flex-wrap: wrap;
+
+                        @media (max-width: 500px) {
+                            font-size: 12px;
+                        }
                     }
                 }
 
@@ -231,28 +260,32 @@
                 justify-content: baseline !important;
                 flex-direction: column;
                 flex-wrap: wrap;
-                max-width: 1000px;
+                width: 100%;
+                display: flex;
+                align-items: center;
 
                 margin: 0;
-          
-                @media screen and (max-width: 1500px) {
-                    max-width: 700px;
 
-                }
+                // @media screen and (max-width: 1500px) {
+                //     max-width: 700px;
 
-                @media screen and (max-width: 1200px) {
-                    max-width: 400px;
-                }
+                // }
 
-                @media screen and (max-width: 900px) {
-                    max-width: 100%;
-                }
+                // @media screen and (max-width: 1200px) {
+                //     max-width: 400px;
+                // }
+
+                // @media screen and (max-width: 900px) {
+                //     max-width: 100%;
+                // }
 
                 &_imgs {
-                    display: flex;
-                    flex-wrap: wrap;
-                    justify-content: flex-start;
-                    align-items: center;
+                    // display: flex;
+                    // flex-wrap: wrap;
+                    // justify-content: flex-start;
+                    // align-items: center;
+                    display: grid;
+                    grid-template-columns: repeat(3, 1fr);
                     gap: 50px;
                     margin: 0;
                     margin-top: 80px;
@@ -263,16 +296,21 @@
                     }
 
                     @media screen and (max-width: 550px) {
-                        justify-content: space-between;
+                        grid-template-columns: repeat(2, 1fr);
+                    }
+
+                    a {
+                        text-align: center;
                     }
 
                     & img {
                         margin: 0;
                         width: 100px;
+
                         @media screen and (max-width: 550px) {
                             width: 70px;
                         }
-                    } 
+                    }
                 }
             }
         }
@@ -301,13 +339,13 @@
             align-items: flex-start;
         }
 
-        &_text{
+        &_text {
             display: flex;
             align-items: center;
             gap: 30px;
             flex-wrap: wrap;
 
-            & a{
+            & a {
                 font-style: normal;
                 font-weight: 400;
                 font-size: 18px;
@@ -345,7 +383,7 @@
             gap: 35px;
 
 
-            & a{
+            & a {
                 font-style: normal;
                 font-weight: 400;
                 font-size: 18px;

@@ -9,7 +9,7 @@ export default function OplataInfo () {
         <>
         
         <section className={o.section__oplata}>
-            <div className={h.container}>
+            <div  className={h.container}>
                 
                 <p className={o.oplata__title}>
                     Оплата

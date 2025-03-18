@@ -142,7 +142,8 @@ REST_FRAMEWORK = {
 }
 
 CORS_URLS_REGEX = r'^/api/.*$'
-CORS_ORIGIN_ALLOW_ALL = True
+# CORS_ORIGIN_ALLOW_ALL = True
+CORS_ALLOW_ALL_ORIGINS = True
 
 
 DJOSER = {
@@ -181,9 +182,13 @@ PHONENUMBER_DEFAULT_REGION = 'RU'
 EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
 EMAIL_HOST = 'server61.hosting.reg.ru'
 EMAIL_PORT = 465
-EMAIL_HOST_USER = 'info@tyteda.ru'
-EMAIL_HOST_PASSWORD = '9I7f4T7x'
+# EMAIL_HOST_USER = 'info@tyteda.ru'
+# EMAIL_HOST_PASSWORD = '9I7f4T7x'
+EMAIL_HOST_USER = 'orders@tyteda.ru'
+EMAIL_HOST_PASSWORD = 'jM9iU6nF9icM8tX0'
 EMAIL_USE_SSL = True
-DEFAULT_FROM_EMAIL = 'info@tyteda.ru'
-SERVER_EMAIL = 'info@tyteda.ru'
+# DEFAULT_FROM_EMAIL = 'info@tyteda.ru'
+# SERVER_EMAIL = 'info@tyteda.ru'
+DEFAULT_FROM_EMAIL = 'orders@tyteda.ru'
+SERVER_EMAIL = 'orders@tyteda.ru'
 # MAIN_EMAIL = 'bcf2018inbox.ru'

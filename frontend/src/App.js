@@ -25,6 +25,7 @@ import Konfidi from './components/Footer/Konfidi';
 import ProtectedPage from './ProtectedPage';
 import * as Scroll from 'react-scroll';
 import { Link, Button, Element, Events, animateScroll as scroll, scrollSpy, scroller } from 'react-scroll';
+import YandexMetrika from './components/yandexMetrika/yandexMetrika';
 // import './app.css'
 
 function App() {
@@ -33,11 +34,9 @@ function App() {
 	const [isActive, setIsActive] = useState(false)
 
 	useEffect(() => {
-
 		// При монтировании компонента проверяем, есть ли данные об авторизации в localStorage
 		const isUserAuthorized = localStorage.getItem('isAuthorized') === 'true';
 		setIsActive(isUserAuthorized);
-
 	}, []);
 
 	const [token, setToken] = useState('')
@@ -211,6 +210,7 @@ function App() {
 				<HeartProvider>
 
 					<div className="App">
+						<YandexMetrika />
 
 						<ScrollToTop />
 

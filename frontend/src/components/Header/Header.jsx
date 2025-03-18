@@ -389,7 +389,7 @@ export default function Header({ isActive, setIsActive, token, handlePoiskCard, 
     };
 
     const handleCall = () => {
-        window.location.href = '+7(968)091-55-53';
+        window.location.href = 'tel:+79680915553';
     };
 
     const [deliveryAddress, setDeliveryAddress] = useState(null);
@@ -426,7 +426,7 @@ export default function Header({ isActive, setIsActive, token, handlePoiskCard, 
 
         <>
 
-            {locationn.pathname === "/register" || locationn.pathname === "/login" ?
+            {location.pathname === "/register" || location.pathname === "/login" ?
 
                 ''
 
@@ -456,7 +456,7 @@ export default function Header({ isActive, setIsActive, token, handlePoiskCard, 
                                         type='text'
                                         placeholder='Реутовских Ополченцев д 14, кв. 551'
                                         className={h.address__form__input}
-                                        value={address} onChange={(e) => setAddress(e.targept.value)}
+                                        value={address} onChange={(e) => setAddress(e.target.value)}
                                     />
                                 </div>
 
@@ -669,7 +669,7 @@ export default function Header({ isActive, setIsActive, token, handlePoiskCard, 
 
                                             </form>
 
-                                            <svg className={h.bottomContainer__phone__svg} onClick={handleCall} width="16" height="16" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <svg className={h.bottomContainer__phone__svg} onClick={() => handleCall()} width="16" height="16" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
                                                 <path d="M1.04709 18C0.747923 18 0.498615 17.9 0.299169 17.7C0.0997229 17.5 0 17.25 0 16.95V12.9C0 12.6667 0.0747921 12.4623 0.224377 12.287C0.373961 12.1117 0.565097 11.9993 0.797784 11.95L4.23823 11.25C4.47091 11.2167 4.70792 11.2377 4.94925 11.313C5.19058 11.3883 5.38571 11.5007 5.53463 11.65L7.87812 14C9.14127 13.2333 10.2964 12.325 11.3435 11.275C12.3906 10.225 13.2632 9.1 13.9612 7.9L11.5679 5.45C11.4183 5.3 11.3225 5.129 11.2807 4.937C11.2388 4.745 11.2348 4.53267 11.2687 4.3L11.9169 0.8C11.9501 0.566667 12.0582 0.375 12.241 0.225C12.4238 0.0749999 12.6316 0 12.8643 0H16.903C17.2022 0 17.4515 0.0999999 17.651 0.3C17.8504 0.5 17.9501 0.75 17.9501 1.05C17.9501 3.2 17.4721 5.296 16.5161 7.338C15.5601 9.38 14.297 11.1883 12.7266 12.763C11.1563 14.3377 9.35302 15.6043 7.31668 16.563C5.28033 17.5217 3.19047 18.0007 1.04709 18Z" fill="white" />
                                             </svg>
                                         </div>
@@ -708,15 +708,15 @@ export default function Header({ isActive, setIsActive, token, handlePoiskCard, 
                                                     )}
                                                 </div>
                                             </div>
-                                            <div className={h.bottomContainer__phone} onClick={handleCall}>
+                                            <a href='tel:+79680915553' className={h.bottomContainer__phone}>
                                                 <svg className={h.svg} width="16" height="16" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
                                                     <path d="M1.04709 18C0.747923 18 0.498615 17.9 0.299169 17.7C0.0997229 17.5 0 17.25 0 16.95V12.9C0 12.6667 0.0747921 12.4623 0.224377 12.287C0.373961 12.1117 0.565097 11.9993 0.797784 11.95L4.23823 11.25C4.47091 11.2167 4.70792 11.2377 4.94925 11.313C5.19058 11.3883 5.38571 11.5007 5.53463 11.65L7.87812 14C9.14127 13.2333 10.2964 12.325 11.3435 11.275C12.3906 10.225 13.2632 9.1 13.9612 7.9L11.5679 5.45C11.4183 5.3 11.3225 5.129 11.2807 4.937C11.2388 4.745 11.2348 4.53267 11.2687 4.3L11.9169 0.8C11.9501 0.566667 12.0582 0.375 12.241 0.225C12.4238 0.0749999 12.6316 0 12.8643 0H16.903C17.2022 0 17.4515 0.0999999 17.651 0.3C17.8504 0.5 17.9501 0.75 17.9501 1.05C17.9501 3.2 17.4721 5.296 16.5161 7.338C15.5601 9.38 14.297 11.1883 12.7266 12.763C11.1563 14.3377 9.35302 15.6043 7.31668 16.563C5.28033 17.5217 3.19047 18.0007 1.04709 18Z" fill="white" />
                                                 </svg>
 
 
-                                                <p className={h.bottomContainer__phone__text} >8 (968) 091-55-53</p>
+                                                <a href="tel:+79680915553" className={h.bottomContainer__phone__text} >8 (968) 091-55-53</a>
 
-                                            </div>
+                                            </a>
 
                                         </div>
 
