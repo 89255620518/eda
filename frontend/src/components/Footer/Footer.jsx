@@ -37,6 +37,13 @@ function Footer() {
           <div className={f.footer}>
             <div className={f.footer__logos}>
               <img src={img6} alt="logo" />
+              <div className={f.bottom_text}>
+
+                <Link to={'/oplataprav'}> Правила оплаты</Link>
+                <Link to={'/oplatainfo'}> Оплата</Link>
+                <Link to={'/returninfo'}> Возврат</Link>
+
+            </div>
               <img src={Logo2} alt="logo" className={f.footer__logo} />
             </div>
 
@@ -209,12 +216,10 @@ function Footer() {
         </div>
       </div>
 
-      <div className={f.footer__bottom} >
+      {/* <div className={f.footer__bottom} >
         <div className={h.container}>
 
           <div className={f.bottom}>
-
-
             <div className={f.bottom_text}>
 
               <Link to={'/oplataprav'}> Правила оплаты</Link>
@@ -222,11 +227,9 @@ function Footer() {
               <Link to={'/returninfo'}> Возврат</Link>
 
             </div>
-
-
           </div>
         </div>
-      </div>
+      </div> */}
 
 
     </>

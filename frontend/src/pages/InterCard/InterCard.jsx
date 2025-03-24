@@ -10,7 +10,9 @@ import { useParams } from 'react-router-dom'
 import Card from '../../components/Content/Card'
 import ContentLogo from '../../components/Content/ContentLogo'
 import { Link } from 'react-router-dom';
+import { useEffect, useState } from 'react';
 
+const ITEMS_PER_PAGE = 8;
 export default function InterCard ({
     
     addBasket,
@@ -25,6 +27,24 @@ export default function InterCard ({
     const params = useParams()
     const userId = Goods.findIndex(user => user.id === +params.userId)
     const mas = Goods[userId]
+    const [currentPage, setCurrentPage] = useState(1);
+            const [currentGoods, setCurrentGoods] = useState([]);
+        
+            useEffect(() => {
+                // Загружаем первые 8 товаров при первом рендере
+                setCurrentGoods(Goods.slice(0, ITEMS_PER_PAGE));
+            }, [Goods]);
+        
+            const loadMoreGoods = () => {
+                const nextPage = currentPage + 1;
+                const indexOfLastProduct = nextPage * ITEMS_PER_PAGE;
+                const indexOfFirstProduct = indexOfLastProduct - ITEMS_PER_PAGE;
+        
+                // Получаем новые товары для следующей страницы
+                const newGoods = Goods.slice(indexOfFirstProduct, indexOfLastProduct);
+                setCurrentGoods((prevGoods) => [...prevGoods, ...newGoods]);
+                setCurrentPage(nextPage);
+            };
 
     return (
 
@@ -126,22 +146,20 @@ export default function InterCard ({
         <ContentLogo Title='Что-нибудь еще?' />
         
          <div className={h.container}>
-
-            
-             
-            
-            <div className={s.mycard}>
-
-               {Goods.map( (info , index) => {
-                return <Card {...info} key={index}
-
-                addBasket={addBasket} isActive={isActive}  isAddedToCart={karzinkaTovar.some((item) => item.id === info.id)}  {...info}
-
-                />
-               } )}
+          <div className={s.mycard}>
+            {currentGoods.map((info, index) => {
+                                        return <Card addBasket={addBasket} isAddedToCart={karzinkaTovar.some((item) => item.id === info.id)} {...info} key={index} isActive={isActive} />
+                                    })}
                 
-            </div>
+          </div>
 
+          <div className={s.pagination__container}>
+                                  {currentGoods.length < Goods.length && (
+                                      <button className={s.pagination__container_btn} onClick={loadMoreGoods}>
+                                          Загрузить еще товары
+                                      </button>
+                                  )}
+                              </div>
          </div>
         </section>
         

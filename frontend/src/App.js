@@ -235,6 +235,8 @@ function App() {
 
 								Goods={Goods}
 
+								setGoods={setGoods}
+
 								isActive={isActive}
 
 								setComboCard={setComboCard}
@@ -303,8 +305,6 @@ function App() {
 								}
 							/>
 
-
-
 							<Route path='/basket' element={<Basket
 
 								isAddedToCart={isAddedToCart}
@@ -349,9 +349,6 @@ function App() {
 
 							<Route path='/policy' element={<Konfidi />} />
 
-
-
-
 							<Route path='/register' element={<Reg />} />
 
 							<Route path='/login' element={<Login setToken={setToken} setIsActive={setIsActive} token={token} />} />
@@ -359,9 +356,6 @@ function App() {
 						</Routes>
 
 						<Footer />
-
-
-
 					</div>
 
 				</HeartProvider>
@@ -369,11 +363,7 @@ function App() {
 			</FavoritesProvider>
 
 		</BrowserRouter>
-
-
-
 	);
-
 }
 
 export default App;

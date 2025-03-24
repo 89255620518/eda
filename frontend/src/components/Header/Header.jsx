@@ -1,5 +1,5 @@
 
-import { Link, useLocation } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import h from './Header.module.scss'
 
 import logo from './img/header__logo.svg'
@@ -29,6 +29,7 @@ import MyZakazItem from '../MyzakazItem'
 import { ChevronDownCircle } from 'lucide-react';
 import Select from 'react-select';
 import './Select.moduls.scss'; //
+import * as Scroll from 'react-scroll';
 
 
 export default function Header({ isActive, setIsActive, token, handlePoiskCard, address, setAddress }) {
@@ -152,8 +153,6 @@ export default function Header({ isActive, setIsActive, token, handlePoiskCard, 
             setZakaz(false)
             setLovaOn(false)
             setDanniyTwo(false)
-
-
         }
     };
 
@@ -185,7 +184,7 @@ export default function Header({ isActive, setIsActive, token, handlePoiskCard, 
 
     }
 
-    const locationn = useLocation()
+    const location = useLocation()
 
     const signOut = () => {
         setIsActive(false);
@@ -373,19 +372,52 @@ export default function Header({ isActive, setIsActive, token, handlePoiskCard, 
         { label: 'Вок', eng: 'wok', action: () => handlePoiskCard(options[8].eng) },
     ];
 
-    // function handlehandler (label){
-    //  const eng = options.map(el => el.label == label ? el.eng:null)
-    //     handlePoiskCard(eng)
-    // } для себя
+    const navigate = useNavigate();
+
+    var scroll = Scroll.scroller;
+
+    const handleScroll = (searchValue) => {
+        if (location.pathname === '/') { // Проверяем, находимся ли на главной странице
+            // Выполняем прокрутку к меню
+            scroll.scrollTo('menu', {
+                duration: 600,
+                delay: 100,
+                smooth: true,
+                offset: -300,
+            });
+    
+            // Здесь можно вызвать handlePoiskCard для конкретного значения
+            handlePoiskCard(searchValue);
+        } else {
+            navigate('/'); // Переход на главную
+            setTimeout(() => {
+                // Выполняем прокрутку к меню после перехода
+                scroll.scrollTo('menu', {
+                    duration: 600,
+                    delay: 100,
+                    smooth: true,
+                    offset: -300,
+                });
+    
+                // Здесь можно вызвать handlePoiskCard для конкретного значения
+                handlePoiskCard(searchValue);
+            }, 300); // Задержка для завершения навигации
+        }
+    };
 
     const toggleDropdown = () => {
         setIsOpen(!isOpen);
     };
 
+    // const handleSelectOption = (option) => {
+    //     setSelectedOption(option);
+    //     option.action(); // Выполнение выбранной функции
+    //     setIsOpen(false);
+    // };
     const handleSelectOption = (option) => {
-        setSelectedOption(option);
-        option.action(); // Выполнение выбранной функции
-        setIsOpen(false);
+        setSelectedOption(option); // Устанавливаем выбранную опцию
+        handleScroll(option.eng); // Вызываем функцию прокрутки с значением опции
+        setIsOpen(false); // Закрываем список опций
     };
 
     const handleCall = () => {
@@ -427,13 +459,9 @@ export default function Header({ isActive, setIsActive, token, handlePoiskCard, 
         <>
 
             {location.pathname === "/register" || location.pathname === "/login" ?
-
                 ''
-
                 :
-
                 <>
-
                     <header
                         className={HeaderScroll ? [h.header, h.header_active].join(' ') : [h.header]}
                     >
@@ -681,16 +709,13 @@ export default function Header({ isActive, setIsActive, token, handlePoiskCard, 
                                     <div className={h.bottomContainer}>
                                         <div style={{ display: "flex", gap: '2%', width: '100%', justifyContent: 'space-between' }}>
                                             <div className={h.bottomContainer__boxText}>
-                                                <p className={h.bottomContainer__boxText__text} onClick={() => handlePoiskCard('hot_dishes')}>Горячие блюда
-
-                                                </p>
-                                                <p className={h.bottomContainer__boxText__text} onClick={() => handlePoiskCard('first_dish')}>Супы
-                                                </p>
-                                                <p className={h.bottomContainer__boxText__text} onClick={() => handlePoiskCard('paste')}>Паста</p>
-                                                <p className={h.bottomContainer__boxText__text} onClick={() => handlePoiskCard('hot_snacks', 'cold_snacks')}>Закуски</p>
-                                                <p className={h.bottomContainer__boxText__text} onClick={() => handlePoiskCard('salads')}>Салаты</p>
-                                                <p className={h.bottomContainer__boxText__text} onClick={() => handlePoiskCard('pizza')}>Пицца</p>
-                                                <p className={h.bottomContainer__boxText__text} onClick={() => handlePoiskCard('burgers')}>Бургеры</p>
+                                                <p className={h.bottomContainer__boxText__text} onClick={() => handleScroll('hot_dishes')}>Горячие блюда</p>
+                                                <p className={h.bottomContainer__boxText__text} onClick={() => handleScroll('first_dish')}>Супы</p>
+                                                <p className={h.bottomContainer__boxText__text} onClick={() => handleScroll('paste')}>Паста</p>
+                                                <p className={h.bottomContainer__boxText__text} onClick={() => handleScroll('hot_snacks', 'cold_snacks')}>Закуски</p>
+                                                <p className={h.bottomContainer__boxText__text} onClick={() => handleScroll('salads')}>Салаты</p>
+                                                <p className={h.bottomContainer__boxText__text} onClick={() => handleScroll('pizza')}>Пицца</p>
+                                                <p className={h.bottomContainer__boxText__text} onClick={() => handleScroll('burgers')}>Бургеры</p>
                                                 <div className={`dropdown-container ${isOpen ? 'open' : ''}`}>
                                                     <div className="dropdown-header" onClick={toggleDropdown}>
                                                         {/* {selectedOption ? selectedOption.label : 'Другое '} */}
@@ -726,8 +751,6 @@ export default function Header({ isActive, setIsActive, token, handlePoiskCard, 
                         </div>
 
                     </header>
-
-
 
                     <div className={h.container}>
 
@@ -1020,18 +1043,8 @@ export default function Header({ isActive, setIsActive, token, handlePoiskCard, 
                         </div>
 
                     </div>
-
                 </>
-
-
-
-
             }
-
         </>
-
-
-
-
     )
 }

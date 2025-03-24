@@ -11,6 +11,8 @@ import Card from '../../components/Content/Card'
 import axios from 'axios'
 
 
+const ITEMS_PER_PAGE = 8;
+
 export default function Basket({
 
     isAddedToCart,
@@ -265,6 +267,25 @@ export default function Basket({
 
     }, []);
 
+    const [currentPage, setCurrentPage] = useState(1);
+        const [currentGoods, setCurrentGoods] = useState([]);
+    
+        useEffect(() => {
+            // Загружаем первые 8 товаров при первом рендере
+            setCurrentGoods(Goods.slice(0, ITEMS_PER_PAGE));
+        }, [Goods]);
+    
+        const loadMoreGoods = () => {
+            const nextPage = currentPage + 1;
+            const indexOfLastProduct = nextPage * ITEMS_PER_PAGE;
+            const indexOfFirstProduct = indexOfLastProduct - ITEMS_PER_PAGE;
+    
+            // Получаем новые товары для следующей страницы
+            const newGoods = Goods.slice(indexOfFirstProduct, indexOfLastProduct);
+            setCurrentGoods((prevGoods) => [...prevGoods, ...newGoods]);
+            setCurrentPage(nextPage);
+        };
+
     return (
 
         <>
@@ -495,20 +516,19 @@ export default function Basket({
                 <ContentLogo Title='Что-нибудь еще?' />
 
                 <div className={h.container}>
-
-
-
-
                     <div className={s.mycard}>
-
-                        {Goods.map((info, index) => {
-
+                        {currentGoods.map((info, index) => {
                             return <Card addBasket={addBasket} isAddedToCart={karzinkaTovar.some((item) => item.id === info.id)} {...info} key={index} isActive={isActive} />
-
                         })}
-
                     </div>
 
+                    <div className={s.pagination__container}>
+                        {currentGoods.length < Goods.length && (
+                            <button className={s.pagination__container_btn} onClick={loadMoreGoods}>
+                                Загрузить еще товары
+                            </button>
+                        )}
+                    </div>
                 </div>
             </section>
 

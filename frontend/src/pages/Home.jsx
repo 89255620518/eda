@@ -21,12 +21,15 @@ import { useEffect, useState } from 'react';
 import axios from 'axios';
 
 
+const ITEMS_PER_PAGE = 8;
+
 export default function Home({
 	isAddedToCart,
 	karzinkaTovar,
 	setkarzinkaTovar,
 	addBasket,
 	Goods,
+	setGoods,
 	isActive,
 	postCard,
 	SetPostCard,
@@ -88,7 +91,24 @@ export default function Home({
 
 	}, [])
 
+	const [currentPage, setCurrentPage] = useState(1);
+	const [currentGoods, setCurrentGoods] = useState([]);
 
+	useEffect(() => {
+        // Загружаем первые 8 товаров при первом рендере
+        setCurrentGoods(Goods.slice(0, ITEMS_PER_PAGE));
+    }, [Goods]);
+
+    const loadMoreGoods = () => {
+        const nextPage = currentPage + 1;
+        const indexOfLastProduct = nextPage * ITEMS_PER_PAGE;
+        const indexOfFirstProduct = indexOfLastProduct - ITEMS_PER_PAGE;
+
+        // Получаем новые товары для следующей страницы
+        const newGoods = Goods.slice(indexOfFirstProduct, indexOfLastProduct);
+        setCurrentGoods((prevGoods) => [...prevGoods, ...newGoods]);
+        setCurrentPage(nextPage);
+    };
 
 	const [isMobile, setIsMobile] = useState(window.innerWidth <= 1020);
 	const [isMobilee, setIsMobilee] = useState(window.innerWidth <= 800);
@@ -776,19 +796,27 @@ export default function Home({
 								);
 							})
 						) : (
-							Goods.map((info, index) => {
-								return (
-									<Card
-										{...info}
-										addBasket={addBasket}
-										isAddedToCart={karzinkaTovar.some((item) => item.id === info.id)}
-										key={index}
-										isActive={isActive}
-									/>
-								);
-							})
+							currentGoods.map((info, index) => (
+								<Card
+									{...info}
+									addBasket={addBasket}
+									isAddedToCart={karzinkaTovar.some((item) => item.id === info.id)}
+									key={index}
+									isActive={isActive}
+								/>
+							))
 						)}
 					</div>
+
+					{!postLoading && (
+						<div className={s.pagination__container}>
+							{currentGoods.length < Goods.length && (
+								<button className={s.pagination__container_btn} onClick={loadMoreGoods}>
+									Загрузить еще товары
+								</button>
+							)}
+						</div>
+					)}
 				</div>
 			</section>
 
@@ -825,14 +853,6 @@ export default function Home({
 			<ContentLogo Title='Отзывы' />
 
 			<Reviews />
-
-
-
-
 		</>
-
-
-
-
 	)
 }
