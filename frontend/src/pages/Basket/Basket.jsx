@@ -112,6 +112,7 @@ export default function Basket({
     const [priceCount, setPriceCount] = useState([])
 
 
+
     useEffect(() => {
 
         setGoodsDisc(karzinkaTovar.map(el => el.title))
@@ -150,6 +151,20 @@ export default function Basket({
     }, [karzinkaTovar])
 
 
+    const handleTimeChange = (event) => {
+        const selectedTime = event.target.value;
+        setDelTimeSum(selectedTime);
+    
+        // Проверка, находится ли время в диапазоне с 23:00 до 11:00
+        const [hours, minutes] = selectedTime.split(":").map(Number);
+        const totalMinutes = hours * 60 + minutes;
+    
+        if (totalMinutes >= 23 * 60 || totalMinutes < 12 * 60) {
+          setError("Заведение не работает в это время.");
+        } else {
+          setError(""); // Сбросить сообщение об ошибке, если время допустимо
+        }
+      };
 
     const handleSubmit = (e) => {
         e.preventDefault();
@@ -380,8 +395,8 @@ export default function Basket({
                                         className={b.basket__item__form__label__time}
 
                                         value={delTimeSum}
-                                        onChange={(event) => setDelTimeSum(event.target.value)}
-
+                                        // onChange={(event) => setDelTimeSum(event.target.value)}
+                                        onChange={handleTimeChange}
                                     />
 
                                 </label>
