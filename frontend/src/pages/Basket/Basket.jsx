@@ -109,8 +109,6 @@ export default function Basket({
 
     const [finalPrice, setFinalPrice] = useState('')
 
-    const [priceCount, setPriceCount] = useState([])
-
 
 
     useEffect(() => {
@@ -125,30 +123,8 @@ export default function Basket({
         let totalPrice = priceGood.reduce((prev, curr) => prev + curr, 0) + 200
         setFinalPrice(totalPrice)
 
-
-        // const goodsDisc = karzinkaTovar.map(el => el.title)
-        // const goodId = karzinkaTovar.map(el => el.id)
-        // const countGood = karzinkaTovar.map(el => el.count)
-        // const priceGood = karzinkaTovar.map(el => el.price * el.count)
-
-        // setGoodsDisc(goodsDisc)
-        // setGoodId(goodId)
-        // setCountGood(countGood)
-        // setPriceGood(priceGood)
-
-        // const totalPrice = priceGood.reduce((prev, curr) => prev + curr, 0) + 200
-        // setPriceCount(totalPrice)
-        // setFinalPrice(totalPrice)
-
-        // console.log({
-        //     decription: `${goodDisc}`,
-        //     goods_id: goodId,
-        //     count_goods: countGood,
-        //     price_goods: priceGood,
-        //     final_price: `${finalPrice}`,
-        // });
         console.log(address, 'address')
-    }, [karzinkaTovar])
+    }, [address, karzinkaTovar])
 
 
     const handleTimeChange = (event) => {
@@ -177,6 +153,7 @@ export default function Basket({
                 count_goods: countGood,
                 price_goods: priceGood,
                 address: `${address}`,
+                delivery_time: deliveryTime,
                 final_price: `${finalPrice}`,
             },
             headers: {
@@ -398,8 +375,10 @@ export default function Basket({
                                         // onChange={(event) => setDelTimeSum(event.target.value)}
                                         onChange={handleTimeChange}
                                     />
-
                                 </label>
+                                {error && (
+                                    <p style={{ color: "red", marginTop: "5px" }}>{error}</p>
+                                )}
 
                                 <label className={b.basket__item__form__labelTwo}>
 
