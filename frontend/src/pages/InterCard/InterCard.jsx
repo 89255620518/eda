@@ -123,12 +123,8 @@ export default function InterCard ({
           />
           
           </Link>
-
-
         )}                            
-
       </div>
-
       {isAddedToCart ? <p className={s.mycard__item__footer__text}>Товар добавлен в карзину</p> : ''}
 
                     </div>
