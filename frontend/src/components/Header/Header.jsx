@@ -8,7 +8,7 @@ import poisk from './img/nav__poisk.svg'
 import love from './img/love.svg'
 import karzina from './img/karzina.svg'
 import admin from './img/admin.svg'
-import { useEffect, useState } from 'react'
+import { useEffect, useState, useRef } from 'react'
 
 
 import admin1 from './img/admin1.svg'
@@ -358,6 +358,41 @@ export default function Header({ isActive, setIsActive, token, handlePoiskCard, 
 
     const [isOpen, setIsOpen] = useState(false);
     const [selectedOption, setSelectedOption] = useState(null);
+    const modalRef = useRef(null);
+
+    useEffect(() => {
+        setIsOpen(isOpen);
+        let timer;
+
+        if (isOpen) {
+            // Устанавливаем таймер на закрытие модального окна
+            timer = setTimeout(() => {
+                setIsOpen(false);
+            }, 4000); // Закрытие через 5 секунд бездействия
+        }
+
+        return () => {
+            clearTimeout(timer); // Очистка таймера при размонтировании или изменении состояния
+        };
+    }, [isOpen]);
+
+    const handleClickOutside = (event) => {
+        if (modalRef.current && !modalRef.current.contains(event.target)) {
+            setIsOpen(false);
+        }
+    };
+
+    useEffect(() => {
+        if (isOpen) {
+            document.addEventListener('mousedown', handleClickOutside);
+        } else {
+            document.removeEventListener('mousedown', handleClickOutside);
+        }
+
+        return () => {
+            document.removeEventListener('mousedown', handleClickOutside);
+        };
+    }, [isOpen]);
 
     const options = [
         // { label: 'Десерты', eng: 'dessert', action: () => handlehandler(options[0].label) } для себя,
@@ -723,13 +758,15 @@ export default function Header({ isActive, setIsActive, token, handlePoiskCard, 
                                                         <ChevronDownCircle className={`arrow-icon ${isOpen ? 'rotate' : ''}`} />
                                                     </div>
                                                     {isOpen && (
-                                                        <ul className="options-list">
-                                                            {options.map((option, index) => (
-                                                                <li key={index} onClick={() => handleSelectOption(option)}>
-                                                                    {option.label}
-                                                                </li>
-                                                            ))}
-                                                        </ul>
+                                                        <div className="modal" ref={modalRef}>
+                                                            <ul className="options-list">
+                                                                {options.map((option, index) => (
+                                                                    <li key={index} onClick={() => handleSelectOption(option)}>
+                                                                        {option.label}
+                                                                    </li>
+                                                                ))}
+                                                            </ul>
+                                                        </div>
                                                     )}
                                                 </div>
                                             </div>

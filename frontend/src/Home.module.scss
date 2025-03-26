@@ -65,7 +65,10 @@
         }
 
         @media screen and (max-width: 380px) {
-            transform: translateY(-100px) !important;
+            transform: translateY(-91px) !important;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
         }
 
         @media (min-width: 1700px) {
@@ -163,22 +166,43 @@
 
         &_text {
             color: var(--white, #000);
-            font-size: 55px;
-            font-weight: 800;
+            font-size: 35px;
+            font-weight: 400;
             line-height: 120%;
             text-transform: uppercase;
             max-width: 760px;
             margin-bottom: 20px !important;
 
+            &_p {
+                color: var(--white, #000);
+                font-size: 55px;
+                font-weight: 800;
+                line-height: 120%;
+                text-transform: uppercase;
+                max-width: 760px;
+                margin-bottom: 20px !important;
+
+                @media screen and (max-width: 1700px) {
+                    font-size: 40px;
+                }
+
+                @media screen and (max-width: 550px) {
+                    font-size: 25px;
+                    max-width: 370px;
+                    margin-top: 175px !important;
+                    text-align: center;
+                }
+            }
+
 
             @media screen and (max-width: 1700px) {
-                font-size: 40px;
+                font-size: 20px;
             }
 
             @media screen and (max-width: 550px) {
-                font-size: 25px;
-                max-width: 370px;
-                margin-top: 175px !important;
+                font-size: 15px;
+                width: 75%;
+                text-align: center;
             }
 
         }

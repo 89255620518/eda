@@ -196,10 +196,12 @@ export default function Home({
 
 						<div className={s.home__content__one}>
 
+							<p className={s.home__content_text_p}>
+								Тут Еда - компания по доставке готовой еды
+							</p>
 
 							<p className={s.home__content_text}>
-								Заказывайте еду быстро, удобно
-								и просто
+								Заказывайте еду быстро, удобно и просто в компании Тут Еда
 							</p>
 
 							<HashLink to='/#menu' scroll={scrollWithOffset} className={s.home__content_button}>

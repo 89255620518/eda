@@ -124,7 +124,9 @@ export default function Login({ setToken, setIsActive, token }) {
                             Назад
                         </Link>
 
-
+                        <Link to={'/register'} className={r.reg__footer__link}>
+                            Зарегистрироваться
+                        </Link>
                     </div>
 
                     <button onClick={Login} style={{ border: 'none' }} className={r.reg__button}>
