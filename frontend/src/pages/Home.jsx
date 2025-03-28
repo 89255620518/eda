@@ -844,9 +844,9 @@ export default function Home({
 
 
 
-			<ContentLogo Title='Варианты оплаты' />
+			{/* <ContentLogo Title='Варианты оплаты' />
 
-			<Payment />
+			<Payment /> */}
 
 			<ContentLogo Title='Доставка' />
 

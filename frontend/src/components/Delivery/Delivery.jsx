@@ -1,7 +1,18 @@
 import d from './Delivery.module.scss'
 import h from '../../components/Header/Header.module.scss'
+import { useState } from 'react';
 
 export default function Delivery () {
+    // const [selectedZone, setSelectedZone] = useState(1);
+    // const deliveryCosts = {
+    //     1: 100,
+    //     2: 200
+    // };
+
+    // const handleZoneChange = (event) => {
+    //     setSelectedZone(Number(event.target.value));
+    // };
+
     return (
         
         <section className={d.section__delivery}>

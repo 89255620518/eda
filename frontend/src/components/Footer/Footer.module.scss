@@ -367,9 +367,16 @@
         }
 
         @media screen and (max-width: 550px) {
-            text-align: left;
-            align-items: flex-start;
+            text-align: center;
+            align-items: center;
             gap: 20px;
+        }
+
+        @media screen and (max-width: 350px) {
+            font-size: 16px !important;
+            text-align: center !important;
+            width: 100% !important;
+            max-width: none !important;
         }
 
         &_text {
@@ -384,16 +391,38 @@
                 font-size: 18px;
                 line-height: 120%;
                 color: #a5a5a5;
+
+                @media (max-width: 350px) {
+                    font-size: 16px !important;
+                    text-align: center !important;
+                    width: 100% !important;
+                    max-width: none !important;
+                }
             }
         }
 
         &_left {
-            max-width: 180px;
+            // max-width: 180px;
             font-style: normal;
             font-weight: 400;
             font-size: 18px;
             line-height: 120%;
             color: #a5a5a5;
+            width: 28% !important;
+
+
+            @media screen and (max-width: 500px) {
+                text-align: center;
+                font-size: 16px;
+                width: 78% !important;
+            }
+
+            @media (max-width: 350px) {
+                font-size: 16px !important;
+                text-align: center !important;
+                width: 100% !important;
+                max-width: none !important;
+            }
         }
 
         &_center {
@@ -422,13 +451,43 @@
                 font-size: 18px;
                 line-height: 120%;
                 color: #a5a5a5;
+
+                @media screen and (max-width: 500px) {
+                    font-size: 16px;
+                    width: 100%;
+                }
             }
 
             @media screen and (max-width: 900px) {
                 flex-direction: column-reverse;
                 gap: 10px;
                 align-items: flex-start;
+
+                span {
+                    width: 100%;
+                    text-align: center;
+                }
+            }
+
+            @media screen and (max-width: 500px) {
+                font-size: 16px;
+                width: 100%;
+                text-align: center;
+
+                span {
+                    width: 100%;
+                }
             }
         }
+
+    }
+}
+
+@media screen and (max-width: 350px) {
+    .bottom_left {
+        font-size: 16px !important;
+        text-align: center !important;
+        width: 100% !important;
+        max-width: none !important;
     }
 }

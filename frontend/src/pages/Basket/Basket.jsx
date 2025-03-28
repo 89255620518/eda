@@ -51,6 +51,7 @@ export default function Basket({
     }
 
     const [instrumentation, setInstrumentation] = useState(1);
+    const [deliveryZone, setDeliveryZone] = useState(1); 
 
     const [delivery_amount, setdelivery_amount] = useState(200);
 
@@ -70,13 +71,32 @@ export default function Basket({
     const calculateTotalCartPrice = () => {
         const totalKarzinkaPrice = karzinkaTovar.reduce((total, item) => total + item.price * item.count, 0);
         const totalCountInfoPrice = countInfo.reduce((total, item) => total + item.count * item.goods.price, 0);
-        const dostavka = delivery_amount
+        let dostavka = delivery_amount;
+        if (totalKarzinkaPrice + totalCountInfoPrice > 1500) {
+            dostavka = 0; // Бесплатная доставка
+        } else if (deliveryZone === 1) {
+            dostavka = 100; // Стоимость для Зоны 1
+        } else if (deliveryZone === 2) {
+            dostavka = 200; // Стоимость для Зоны 2
+        }
         return totalKarzinkaPrice + totalCountInfoPrice + dostavka;
     };
 
+    const handleZoneChange = (zone) => {
+        setDeliveryZone(zone);
+        if (zone === 1) {
+            setdelivery_amount(100);
+        } else if (zone === 2) {
+            setdelivery_amount(200);
+        }
+    };
+
+    // useEffect(() => {
+    //     setTotalCartPrice(calculateTotalCartPrice());
+    // }, [karzinkaTovar, countInfo, setTotalCartPrice]);
     useEffect(() => {
         setTotalCartPrice(calculateTotalCartPrice());
-    }, [karzinkaTovar, countInfo, setTotalCartPrice]);
+    }, [karzinkaTovar, countInfo, deliveryZone]);
 
 
     const [name, setName] = useState('')
