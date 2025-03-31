@@ -113,7 +113,7 @@ export default function Basket({
 
     const tokenTwo = localStorage.getItem('token')
 
-    const [lastName, setLastName] = useState('')
+    // const [lastName, setLastName] = useState('')
 
     const [error, setError] = useState('');
 
