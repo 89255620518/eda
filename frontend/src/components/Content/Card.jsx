@@ -16,7 +16,7 @@ export default function Card({ addBasket, isAddedToCart, isActive, ...info }) {
 
   useEffect(() => {
     setHeart(info.is_favorited);
-  }, [info.is_favorited, setHeart]);
+  }, [info.is_favorited]);
 
   async function toggleFavorites(id) {
 
