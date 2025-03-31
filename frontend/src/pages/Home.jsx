@@ -338,7 +338,7 @@ export default function Home({
 								для ваших сотрудников
 							</p>
 
-							<Link to={'https://corp-pitanie.https://tyteda.ru/api/'} className={s.home__content_button}>
+							<Link to={'https://corp-pitanie.tyteda.ru/'} className={s.home__content_button}>
 								Подробнее
 							</Link>
 

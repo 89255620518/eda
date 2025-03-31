@@ -16,7 +16,7 @@ export default function Reviews () {
 
                 <img src={rewimg} className={r.reviews__img} alt="img" />
 
-                <Link target='_blank' to='https://yandex.ru/search/?text=tuteda&clid=2574587&win=584&lr=213' className={r.reviews__button}>
+                <Link target='_blank' to='https://yandex.ru/maps/org/tut_yeda/176226062884/reviews/?ll=38.874756%2C55.531232&z=7' className={r.reviews__button}>
                 Посмотреть все отзывы
                 </Link>
 

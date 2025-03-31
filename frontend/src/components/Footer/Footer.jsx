@@ -7,6 +7,11 @@ import h from "../Header/Header.module.scss";
 import Logo from "./image/logo.svg";
 import Logo2 from "./image/HorizontalLogos.png";
 import Logo3 from './image/logo (1).png'
+import vkIcon from './image/vk.svg';
+import rutube from './image/rutube.svg'
+import telegram from './image/telegram.svg';
+import tiktokIcon from './image/tic-tok.svg';
+import rrIcon from './image/rr.svg'
 
 import tel from "./image/tel.svg";
 import Mail from "./image/mail.svg";
@@ -80,7 +85,51 @@ function Footer() {
                   </Link>
                 </div>
 
+                <div className={f.footer__info_item_mail}>
+                  <Link
+                    className={f.footer__info_item_mail_text}
+                    to="https://yandex.ru/maps/org/tut_yeda/176226062884/reviews/?ll=38.874756%2C55.531232&z=7" target="_blank"
+                    rel="noreferrer">
+                    <iframe src="https://yandex.ru/sprav/widget/rating-badge/176226062884?type=rating" width="150" height="50" frameborder="0"></iframe>
+                  </Link>
+                </div>
 
+                <div className={f.footer__info_item_mail}>
+                  <Link
+                    className={f.footer__info_item_mail_text}
+                    to="https://tyteda.ru/" target="_blank"
+                    rel="noreferrer">
+                      <img src={vkIcon} alt="svg" />
+                  </Link>
+
+                  <Link
+                    className={f.footer__info_item_mail_text}
+                    to="https://tyteda.ru/" target="_blank"
+                    rel="noreferrer">
+                      <img src={rutube} alt="svg" />
+                  </Link>
+
+                  <Link
+                    className={f.footer__info_item_mail_text}
+                    to="https://tyteda.ru/" target="_blank"
+                    rel="noreferrer">
+                      <img src={rrIcon} alt="svg" />
+                  </Link>
+
+                  {/* <Link
+                    className={f.footer__info_item_mail_text}
+                    to="https://tyteda.ru/" target="_blank"
+                    rel="noreferrer">
+                      <img src={telegram} alt="svg" />
+                  </Link> */}
+
+                  {/* <Link
+                    className={f.footer__info_item_mail_text}
+                    to="https://tyteda.ru/" target="_blank"
+                    rel="noreferrer">
+                      <img src={tiktokIcon} alt="svg" />
+                  </Link> */}
+                </div>
               </div>
 
               <div className={f.footer__info_port}>
@@ -111,7 +160,7 @@ function Footer() {
                     />
                   </Link>
 
-                  <Link to="" target="_blank">
+                  <Link to="http://frantsuz-shop.ru/" target="_blank">
                     <img
                       src={bill}
                       alt="img"
@@ -175,7 +224,7 @@ function Footer() {
                     />
                   </Link>
 
-                  <Link to="https://corp-pitanie.https://tyteda.ru/api/" target="_blank">
+                  <Link to="https://corp-pitanie.tyteda.ru/" target="_blank">
                     <img
                       src={img8}
                       alt="img"

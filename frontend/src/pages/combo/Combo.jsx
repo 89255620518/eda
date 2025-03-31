@@ -54,7 +54,7 @@ export default function Combo({
             .then((res) => {
 
 
-                const comboItems = res.data.results.filter(item => item.type == "combo");
+                const comboItems = res.data.results.filter(item => item.type === "combo");
 
                 setCombos(comboItems);
             })
@@ -201,7 +201,7 @@ export default function Combo({
 
                     <div className={c.combocard}>
                         {combos.map((info, index) => {
-                            return <ComboObed addBasket={addBasket} isAddedToCart={karzinkaTovar.some((item) => item.id === info.id)} {...info} key={index} isActive={isActive} setTotalCartPrice={setTotalCartPrice} className={c.flex} />
+                            return <ComboCard addBasket={addBasket} isAddedToCart={karzinkaTovar.some((item) => item.id === info.id)} {...info} key={index} isActive={isActive} setTotalCartPrice={setTotalCartPrice} className={c.flex} />
                         })}
                     </div>
                 </div>
