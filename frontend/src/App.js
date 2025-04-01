@@ -22,9 +22,7 @@ import OplataPrav from './components/Footer/OplataPrav';
 import OplataInfo from './components/Footer/OplataInfo';
 import ReturnInfo from './components/Footer/ReturnInfo';
 import Konfidi from './components/Footer/Konfidi';
-import ProtectedPage from './ProtectedPage';
 import * as Scroll from 'react-scroll';
-import { Link, Button, Element, Events, animateScroll as scroll, scrollSpy, scroller } from 'react-scroll';
 import YandexMetrika from './components/yandexMetrika/yandexMetrika';
 // import './app.css'
 
@@ -155,48 +153,6 @@ function App() {
 
 	const [poiskvalue, setPoiskvalue] = useState('')
 
-	// const handlePoiskCard = (searchValue1, searchValue2) => {
-
-	// 	scroll.scrollTo('menu', {
-	// 		duration: 600,
-	// 		delay: 100,
-	// 		smooth: true,
-	// 		offset: -300,
-	// 	});
-
-	// 	axios.get(`https://tyteda.ru/api/goods/?type=${searchValue1}`)
-	// 		.then(response1 => {
-
-	// 			console.log(`Response for ${searchValue1}:`, response1.data);
-
-	// 			SetPostCard(response1.data);
-
-	// 			if (searchValue2) {
-	// 				axios.get(`https://tyteda.ru/api/goods/?type=${searchValue2}`)
-	// 					.then(response2 => {
-	// 						console.log(`Response for ${searchValue2}:`, response2.data);
-	// 						const combinedData = [...response1.data, ...response2.data];
-	// 						SetPostCard(combinedData);
-	// 						setPostLoading(true);
-	// 					})
-	// 					.catch(error => {
-	// 						console.error(`Error for ${searchValue2}:`, error);
-	// 						setPostLoading(true);
-	// 					});
-	// 			} else {
-	// 				setPostLoading(true);
-
-	// 			}
-	// 		})
-	// 		.catch(error => {
-
-	// 			console.error(`Error for ${searchValue1}:`, error);
-
-	// 			setPostLoading(true);
-	// 		});
-	// 	setIsActivee(true);
-	// };
-
 	const handlePoiskCard = async (searchValue1, searchValue2) => {
 		setIsActivee(true); // Указываем, что карточка активна
 		scroll.scrollTo('menu', {
@@ -243,16 +199,11 @@ function App() {
 	};
 
 	return (
-
 		<BrowserRouter>
-
 			<FavoritesProvider>
-
 				<HeartProvider>
-
 					<div className="App">
 						<YandexMetrika />
-
 						<ScrollToTop />
 
 						<Header token={token} isActive={isActive} setIsActive={setIsActive} handlePoiskCard={handlePoiskCard} address={address} setAddress={setAddress}
