@@ -24,21 +24,21 @@ export default function Delivery () {
         <div className={d.delivery__info}>
 
             <p className={d.delivery__info__title}>Бесплатная доставка</p>
-            <p className={d.delivery__info__subtitle}>при заказе от 1 500 руб</p>
+            <p className={d.delivery__info__subtitle}>при заказе от 1 000 руб</p>
 
             <div className={d.delivery__info__center}>
 
                 <div className={d.delivery__info__center__one}>
                     <div className={d.box__one}></div>
-                    <p className={d.box__title}>Зона 1</p>
-                    <p className={d.box__text}> - 100 руб</p>
+                    <p className={d.box__title}>Зона</p>
+                    <p className={d.box__text}> - 150 руб</p>
                 </div>
-
+{/* 
                 <div className={d.delivery__info__center__one}>
                     <div className={d.box__two}></div>
                     <p className={d.box__titleTwo}>Зона 2</p>
                     <p  className={d.box__text}> - 200 руб</p>
-                </div>
+                </div> */}
 
             </div>
 
@@ -78,10 +78,6 @@ export default function Delivery () {
         </div>
 
     </div>
-
-
-
-
             </div>
         </section>
 

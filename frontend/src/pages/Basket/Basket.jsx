@@ -36,7 +36,7 @@ export default function Basket({
 
     async function removeBasket(id) {
         try {
-            await axios.delete(`https://tyteda.ru/api/goods/${id}/shopping_cart/`, {
+            await axios.delete(`https://tyteda.ru/api/goods/${id}/shopping_cart/ `, {
                 headers: {
                     'content-type': 'application/json',
                     authorization: `Token ${localStorage.getItem('token')}`,
@@ -53,7 +53,7 @@ export default function Basket({
     const [instrumentation, setInstrumentation] = useState(1);
     const [deliveryZone, setDeliveryZone] = useState(1); 
 
-    const [delivery_amount, setdelivery_amount] = useState(200);
+    const [delivery_amount, setdelivery_amount] = useState(150);
 
     const [countInfo, setCountInfo] = useState([]);
 
@@ -71,24 +71,11 @@ export default function Basket({
     const calculateTotalCartPrice = () => {
         const totalKarzinkaPrice = karzinkaTovar.reduce((total, item) => total + item.price * item.count, 0);
         const totalCountInfoPrice = countInfo.reduce((total, item) => total + item.count * item.goods.price, 0);
-        let dostavka = delivery_amount;
-        if (totalKarzinkaPrice + totalCountInfoPrice > 1500) {
+        let dostavka = 150;
+        if (totalKarzinkaPrice + totalCountInfoPrice >= 1000) {
             dostavka = 0; // Бесплатная доставка
-        } else if (deliveryZone === 1) {
-            dostavka = 100; // Стоимость для Зоны 1
-        } else if (deliveryZone === 2) {
-            dostavka = 200; // Стоимость для Зоны 2
         }
         return totalKarzinkaPrice + totalCountInfoPrice + dostavka;
-    };
-
-    const handleZoneChange = (zone) => {
-        setDeliveryZone(zone);
-        if (zone === 1) {
-            setdelivery_amount(100);
-        } else if (zone === 2) {
-            setdelivery_amount(200);
-        }
     };
 
     // useEffect(() => {
@@ -131,20 +118,42 @@ export default function Basket({
 
 
 
+    // useEffect(() => {
+
+    //     setGoodsDisc(karzinkaTovar.map(el => el.title))
+    //     setGoodId(karzinkaTovar.map(el => el.id))
+    //     setCountGood(karzinkaTovar.map(el => el.count))
+
+    //     let priceGood = karzinkaTovar.map(el => el.price * el.count)
+    //     setPriceGood(priceGood)
+
+    //     let totalPrice = priceGood.reduce((prev, curr) => prev + curr, 0) + 150
+    //     setFinalPrice(totalPrice)
+
+    //     console.log(address, 'address')
+    // }, [address, karzinkaTovar])
+
     useEffect(() => {
-
-        setGoodsDisc(karzinkaTovar.map(el => el.title))
-        setGoodId(karzinkaTovar.map(el => el.id))
-        setCountGood(karzinkaTovar.map(el => el.count))
-
-        let priceGood = karzinkaTovar.map(el => el.price * el.count)
-        setPriceGood(priceGood)
-
-        let totalPrice = priceGood.reduce((prev, curr) => prev + curr, 0) + 200
-        setFinalPrice(totalPrice)
-
-        console.log(address, 'address')
-    }, [address, karzinkaTovar])
+        setGoodsDisc(karzinkaTovar.map(el => el.title));
+        setGoodId(karzinkaTovar.map(el => el.id));
+        setCountGood(karzinkaTovar.map(el => el.count));
+    
+        let priceGood = karzinkaTovar.map(el => el.price * el.count);
+        setPriceGood(priceGood);
+    
+        // Рассчитываем общую цену без добавления стоимости доставки
+        let totalPrice = priceGood.reduce((prev, curr) => prev + curr, 0);
+        
+        // Условие для бесплатной доставки
+        let dostavka = totalPrice >= 1000 ? 0 : 150;
+        setdelivery_amount(dostavka);
+    
+        // Обновляем общую цену с учетом доставки
+        totalPrice += dostavka;
+        setFinalPrice(totalPrice);
+    
+        console.log(address, 'address');
+    }, [address, karzinkaTovar]);
 
 
     const handleTimeChange = (event) => {
@@ -486,7 +495,6 @@ export default function Basket({
                                 </div>
 
                                 <div className={b.basket__item__priborTwo}>
-
                                     <p className={b.basket__item__pribor__title}>
                                         Доставка
                                     </p>
@@ -494,7 +502,6 @@ export default function Basket({
                                     <p className={b.basket__item__pribor__title}>
                                         {delivery_amount} руб.
                                     </p>
-
                                 </div>
 
                                 <div className={b.basket__item__footer}>

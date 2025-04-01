@@ -111,7 +111,6 @@ export default function Home({
     };
 
 	const [isMobile, setIsMobile] = useState(window.innerWidth <= 1020);
-	const [isMobilee, setIsMobilee] = useState(window.innerWidth <= 800);
 
 	useEffect(() => {
 
@@ -127,23 +126,6 @@ export default function Home({
 			window.removeEventListener('resize', handleResize);
 		};
 	}, []);
-
-	const handleResize = () => {
-		setIsMobilee(window.innerWidth <= 800);
-	};
-
-
-	// function handleSelect(name) {
-	// 	const allId = ["hot_dishes", "first_dish", 'hot_snacks', 'salads', "side_dishes", 'pizza', 'burgers', 'dessert', 'drinks', 'khachapuri', 'paste', 'ossetian_pies', 'sauces', 'dishes_grill', 'rolls', 'beer_snacks', 'bread', 'wok']
-	// 	const target = document.getElementById(name);
-	// 	target.classList.add(s.Active)
-	// 	allId.map(el => {
-	// 		if (el !== name) {
-	// 			const target = document.getElementById(el);
-	// 			target.classList = [s.Form_select]
-	// 		}
-	// 	})
-	// }
 
 	function handleSelect(name) {
 		// Список всех ID для управления
@@ -173,7 +155,6 @@ export default function Home({
 	return (
 
 		<>
-
 			<Swiper
 				pagination={{
 					type: "fraction",
@@ -349,7 +330,6 @@ export default function Home({
 				</SwiperSlide>
 
 			</Swiper>
-
 
 			<ContentLogo Title='Рекомендуем' />
 
@@ -841,12 +821,6 @@ export default function Home({
 
 				</div>
 			</section>
-
-
-
-			{/* <ContentLogo Title='Варианты оплаты' />
-
-			<Payment /> */}
 
 			<ContentLogo Title='Доставка' />
 
