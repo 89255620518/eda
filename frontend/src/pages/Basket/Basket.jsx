@@ -105,58 +105,115 @@ export default function Basket({
   const [currentPage, setCurrentPage] = useState(1);
   const [currentGoods, setCurrentGoods] = useState([]);
 
+  // const checkAddressInZone = useCallback(async (address) => {
+  //   if (!address || address.length < 5) {
+  //     setAddressError('Пожалуйста, укажите более точный адрес');
+  //     return false;
+  //   }
+  
+  //   // Список городов, которые входят в зону доставки
+  //   const deliveryCities = ['Реутов', 'Балашиха', 'Люберцы'];
+    
+  //   try {
+  //     // Проверяем, есть ли в адресе указание города
+  //     const hasCity = deliveryCities.some(city => 
+  //       address.toLowerCase().includes(city.toLowerCase())
+  //     );
+  
+  //     let coords;
+  //     if (!hasCity) {
+  //       // Если город не указан, пробуем добавить каждый город по очереди и проверяем
+  //       for (const city of deliveryCities) {
+  //         try {
+  //           const fullAddress = `${address}, ${city}`;
+  //           coords = await geocodeAddress(fullAddress, API_KEY);
+  //           const isInZone = isPointInDeliveryZone(coords, deliveryZone);
+            
+  //           if (isInZone) {
+  //             // Если нашли подходящий город, обновляем адрес
+  //             setAddress(fullAddress);
+  //             setAddressError('');
+  //             return true;
+  //           }
+  //         } catch (error) {
+  //           // Продолжаем пробовать другие города
+  //           continue;
+  //         }
+  //       }
+        
+  //       // Если ни один город не подошел
+  //       setAddressError('Адрес не найден в зоне доставки. Укажите город (Москва, Реутов, Балашиха или Люберцы)');
+  //       return false;
+  //     } else {
+  //       // Если город указан, проверяем как есть
+  //       coords = await geocodeAddress(address, API_KEY);
+  //       const isInZone = isPointInDeliveryZone(coords, deliveryZone);
+        
+  //       if (!isInZone) {
+  //         setAddressError('Ваш адрес вне зоны доставки');
+  //         return false;
+  //       } else {
+  //         setAddressError('');
+  //         return true;
+  //       }
+  //     }
+  //   } catch (error) {
+  //     setAddressError('Не удалось проверить адрес. Пожалуйста, укажите более точный адрес.');
+  //     return false;
+  //   }
+  // }, []);
+
   const checkAddressInZone = useCallback(async (address) => {
-    if (!address || address.length < 5) {
+    if (!address || address.trim().length < 5) {
       setAddressError('Пожалуйста, укажите более точный адрес');
       return false;
     }
   
-    // Список городов, которые входят в зону доставки
+    // Города, которые входят в зону доставки
     const deliveryCities = ['Реутов', 'Балашиха', 'Люберцы'];
     
     try {
-      // Проверяем, есть ли в адресе указание города
+      // Проверяем, есть ли в адресе указание города из зоны доставки
       const hasCity = deliveryCities.some(city => 
         address.toLowerCase().includes(city.toLowerCase())
       );
   
-      let coords;
-      if (!hasCity) {
-        // Если город не указан, пробуем добавить каждый город по очереди и проверяем
-        for (const city of deliveryCities) {
-          try {
-            const fullAddress = `${address}, ${city}`;
-            coords = await geocodeAddress(fullAddress, API_KEY);
-            const isInZone = isPointInDeliveryZone(coords, deliveryZone);
-            
-            if (isInZone) {
-              // Если нашли подходящий город, обновляем адрес
-              setAddress(fullAddress);
-              setAddressError('');
-              return true;
-            }
-          } catch (error) {
-            // Продолжаем пробовать другие города
-            continue;
-          }
-        }
-        
-        // Если ни один город не подошел
-        setAddressError('Адрес не найден в зоне доставки. Укажите город (Москва, Реутов, Балашиха или Люберцы)');
-        return false;
-      } else {
+      if (hasCity) {
         // Если город указан, проверяем как есть
-        coords = await geocodeAddress(address, API_KEY);
+        const coords = await geocodeAddress(address, API_KEY);
         const isInZone = isPointInDeliveryZone(coords, deliveryZone);
         
         if (!isInZone) {
           setAddressError('Ваш адрес вне зоны доставки');
           return false;
-        } else {
-          setAddressError('');
-          return true;
+        }
+      } else {
+        // Если город не указан, проверяем есть ли такая улица в городах зоны
+        let streetExists = false;
+        
+        for (const city of deliveryCities) {
+          try {
+            const fullAddress = `${address}, ${city}`;
+            const coords = await geocodeAddress(fullAddress, API_KEY);
+            const isInZone = isPointInDeliveryZone(coords, deliveryZone);
+            
+            if (isInZone) {
+              streetExists = true;
+              break;
+            }
+          } catch (error) {
+            continue;
+          }
+        }
+        
+        if (!streetExists) {
+          setAddressError('Адрес вне зоны доставки. Укажите город или проверьте правильность адреса');
+          return false;
         }
       }
+      
+      setAddressError('');
+      return true;
     } catch (error) {
       setAddressError('Не удалось проверить адрес. Пожалуйста, укажите более точный адрес.');
       return false;
