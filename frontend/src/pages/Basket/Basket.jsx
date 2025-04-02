@@ -106,61 +106,25 @@ export default function Basket({
   const [currentGoods, setCurrentGoods] = useState([]);
 
   // const checkAddressInZone = useCallback(async (address) => {
-  //   if (!address || address.length < 5) {
+  //   if (!address || address.trim().length < 5) {
   //     setAddressError('Пожалуйста, укажите более точный адрес');
   //     return false;
   //   }
   
-  //   // Список городов, которые входят в зону доставки
-  //   const deliveryCities = ['Реутов', 'Балашиха', 'Люберцы'];
-    
   //   try {
-  //     // Проверяем, есть ли в адресе указание города
-  //     const hasCity = deliveryCities.some(city => 
-  //       address.toLowerCase().includes(city.toLowerCase())
-  //     );
-  
-  //     let coords;
-  //     if (!hasCity) {
-  //       // Если город не указан, пробуем добавить каждый город по очереди и проверяем
-  //       for (const city of deliveryCities) {
-  //         try {
-  //           const fullAddress = `${address}, ${city}`;
-  //           coords = await geocodeAddress(fullAddress, API_KEY);
-  //           const isInZone = isPointInDeliveryZone(coords, deliveryZone);
-            
-  //           if (isInZone) {
-  //             // Если нашли подходящий город, обновляем адрес
-  //             setAddress(fullAddress);
-  //             setAddressError('');
-  //             return true;
-  //           }
-  //         } catch (error) {
-  //           // Продолжаем пробовать другие города
-  //           continue;
-  //         }
-  //       }
-        
-  //       // Если ни один город не подошел
-  //       setAddressError('Адрес не найден в зоне доставки. Укажите город (Москва, Реутов, Балашиха или Люберцы)');
+  //     const coords = await geocodeAddress(address, API_KEY);
+  //     const isInZone = isPointInDeliveryZone(coords, deliveryZone);
+      
+  //     if (!isInZone) {
+  //       setAddressError('Ваш адрес вне зоны доставки');
   //       return false;
-  //     } else {
-  //       // Если город указан, проверяем как есть
-  //       coords = await geocodeAddress(address, API_KEY);
-  //       const isInZone = isPointInDeliveryZone(coords, deliveryZone);
-        
-  //       if (!isInZone) {
-  //         setAddressError('Ваш адрес вне зоны доставки');
-  //         return false;
-  //       } else {
-  //         setAddressError('');
-  //         return true;
+  //      } else {
+  //        setAddressError('');
+  //        return true;
   //       }
+  //     } catch (error) {
+  //       setAddressError('Не удалось проверить адрес. Пожалуйста, укажите более точный адрес.');
   //     }
-  //   } catch (error) {
-  //     setAddressError('Не удалось проверить адрес. Пожалуйста, укажите более точный адрес.');
-  //     return false;
-  //   }
   // }, []);
 
   const checkAddressInZone = useCallback(async (address) => {
@@ -169,53 +133,35 @@ export default function Basket({
       return false;
     }
   
-    // Города, которые входят в зону доставки
-    const deliveryCities = ['Реутов', 'Балашиха', 'Люберцы'];
+    // Список городов в зоне доставки
+    const deliveryCities = ['москва', 'реутов', 'балашиха', 'люберцы'];
     
     try {
-      // Проверяем, есть ли в адресе указание города из зоны доставки
-      const hasCity = deliveryCities.some(city => 
-        address.toLowerCase().includes(city.toLowerCase())
-      );
+      // Проверяем, есть ли в адресе указание города
+      const lowerAddress = address.toLowerCase();
+      const hasCity = deliveryCities.some(city => lowerAddress.includes(city));
   
-      if (hasCity) {
-        // Если город указан, проверяем как есть
-        const coords = await geocodeAddress(address, API_KEY);
-        const isInZone = isPointInDeliveryZone(coords, deliveryZone);
-        
-        if (!isInZone) {
-          setAddressError('Ваш адрес вне зоны доставки');
-          return false;
-        }
-      } else {
-        // Если город не указан, проверяем есть ли такая улица в городах зоны
-        let streetExists = false;
-        
-        for (const city of deliveryCities) {
-          try {
-            const fullAddress = `${address}, ${city}`;
-            const coords = await geocodeAddress(fullAddress, API_KEY);
-            const isInZone = isPointInDeliveryZone(coords, deliveryZone);
-            
-            if (isInZone) {
-              streetExists = true;
-              break;
-            }
-          } catch (error) {
-            continue;
-          }
-        }
-        
-        if (!streetExists) {
-          setAddressError('Адрес вне зоны доставки. Укажите город или проверьте правильность адреса');
-          return false;
-        }
+      if (!hasCity) {
+        // Если город не указан, просим указать город
+        setAddressError('Пожалуйста, укажите город (Москва, Реутов, Балашиха или Люберцы) и попробуйте снова');
+        return false;
+      }
+  
+      // Если город указан, проверяем координаты
+      const coords = await geocodeAddress(address, API_KEY);
+      const isInZone = isPointInDeliveryZone(coords, deliveryZone);
+      
+      if (!isInZone) {
+        setAddressError('Ваш адрес вне зоны доставки');
+        return false;
       }
       
+      // Если все проверки пройдены
       setAddressError('');
       return true;
     } catch (error) {
-      setAddressError('Не удалось проверить адрес. Пожалуйста, укажите более точный адрес.');
+      console.error('Ошибка геокодирования:', error);
+      setAddressError('Не удалось проверить адрес. Пожалуйста, укажите более точный адрес');
       return false;
     }
   }, []);
@@ -280,7 +226,7 @@ export default function Basket({
     setError('');
 
     try {
-      const isAddressValid = await handleTimeChange(address);
+      const isAddressValid = await checkAddressInZone(address);
       if (!isAddressValid) {
         return;
       }
@@ -295,20 +241,14 @@ export default function Basket({
 
       const deliveryTime = `${delTime} ${delTimeSum}`;
 
-      const currentGoods = karzinkaTovar.map(item => ({
-        id: item.id,
-        count: item.count,
-        price: item.price * item.count,
-        title: item.title,
-      }));
       
       const response = await axios.post(
         'https://tyteda.ru/api/send-order/',
         {
-          decription: currentGoods.map(item => item.title).join(', '),
-          goods_id: currentGoods.map(item => item.id),
-          count_goods: currentGoods.map(item => item.count), // Теперь здесь точно актуальные данные
-          price_goods: currentGoods.map(item => item.price),
+          decription: goodDisc,
+          goods_id: goodId,
+          count_goods: countGood, // Теперь здесь точно актуальные данные
+          price_goods: priceGood,
           address: address,
           delivery_time: deliveryTime,
           final_price: finalPrice,
