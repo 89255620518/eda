@@ -106,8 +106,16 @@ export default function Basket({
   const [currentGoods, setCurrentGoods] = useState([]);
 
   const checkAddressInZone = useCallback(async (address) => {
-    if (!address || address.trim().length < 5) {
+    if (!address || address.length < 5) {
       setAddressError('Пожалуйста, укажите более точный адрес');
+      return false;
+    }
+
+    const requiredCities = ['Москва', 'Реутов', 'Балашиха', 'Люберцы']; // Добавьте нужные города
+    const hasCity = requiredCities.some(city => address.toLowerCase().includes(city.toLowerCase()));
+    
+    if (!hasCity) {
+      setAddressError('Пожалуйста, укажите город в адресе (Москва, Реутов и др.)');
       return false;
     }
   
@@ -174,7 +182,7 @@ export default function Basket({
     const [hours, minutes] = selectedTime.split(":").map(Number);
     const totalMinutes = hours * 60 + minutes;
   
-    if (totalMinutes >= 23 * 60 || totalMinutes < 11 * 60) {
+    if (totalMinutes >= 22 * 60 || totalMinutes < 11 * 60) {
       setError("Заведение не работает в это время.");
     } else {
       setError("");
@@ -187,6 +195,19 @@ export default function Basket({
     setError('');
 
     try {
+      if (!delTimeSum) {
+        setError("Пожалуйста, укажите время доставки");
+        return;
+      }
+  
+      // Используем логику проверки времени из handleTimeChange
+      const [hours, minutes] = delTimeSum.split(":").map(Number);
+      const totalMinutes = hours * 60 + minutes;
+      if (totalMinutes >= 22 * 60 || totalMinutes < 11 * 60) {
+        setError("Заведение не работает в это время.");
+        return;
+      }
+
       const isAddressValid = await checkAddressInZone(address);
       if (!isAddressValid) {
         return;
@@ -198,7 +219,7 @@ export default function Basket({
       const response = await axios.post(
         'https://tyteda.ru/api/send-order/',
         {
-          decription: goodDisc,
+          decription: goodDisc.join(', '),
           goods_id: goodId,
           count_goods: countGood, // Теперь здесь точно актуальные данные
           price_goods: priceGood,
