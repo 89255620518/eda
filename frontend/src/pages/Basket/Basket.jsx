@@ -105,65 +105,26 @@ export default function Basket({
   const [currentPage, setCurrentPage] = useState(1);
   const [currentGoods, setCurrentGoods] = useState([]);
 
-  // const checkAddressInZone = useCallback(async (address) => {
-  //   if (!address || address.trim().length < 5) {
-  //     setAddressError('Пожалуйста, укажите более точный адрес');
-  //     return false;
-  //   }
-  
-  //   try {
-  //     const coords = await geocodeAddress(address, API_KEY);
-  //     const isInZone = isPointInDeliveryZone(coords, deliveryZone);
-      
-  //     if (!isInZone) {
-  //       setAddressError('Ваш адрес вне зоны доставки');
-  //       return false;
-  //      } else {
-  //        setAddressError('');
-  //        return true;
-  //       }
-  //     } catch (error) {
-  //       setAddressError('Не удалось проверить адрес. Пожалуйста, укажите более точный адрес.');
-  //     }
-  // }, []);
-
   const checkAddressInZone = useCallback(async (address) => {
     if (!address || address.trim().length < 5) {
       setAddressError('Пожалуйста, укажите более точный адрес');
       return false;
     }
   
-    // Список городов в зоне доставки
-    const deliveryCities = ['москва', 'реутов', 'балашиха', 'люберцы'];
-    
     try {
-      // Проверяем, есть ли в адресе указание города
-      const lowerAddress = address.toLowerCase();
-      const hasCity = deliveryCities.some(city => lowerAddress.includes(city));
-  
-      if (!hasCity) {
-        // Если город не указан, просим указать город
-        setAddressError('Пожалуйста, укажите город (Москва, Реутов, Балашиха или Люберцы) и попробуйте снова');
-        return false;
-      }
-  
-      // Если город указан, проверяем координаты
       const coords = await geocodeAddress(address, API_KEY);
       const isInZone = isPointInDeliveryZone(coords, deliveryZone);
       
       if (!isInZone) {
         setAddressError('Ваш адрес вне зоны доставки');
         return false;
+       } else {
+         setAddressError('');
+         return true;
+        }
+      } catch (error) {
+        setAddressError('Не удалось проверить адрес. Пожалуйста, укажите более точный адрес.');
       }
-      
-      // Если все проверки пройдены
-      setAddressError('');
-      return true;
-    } catch (error) {
-      console.error('Ошибка геокодирования:', error);
-      setAddressError('Не удалось проверить адрес. Пожалуйста, укажите более точный адрес');
-      return false;
-    }
   }, []);
 
   const debouncedCheckAddress = useMemo(
@@ -228,14 +189,6 @@ export default function Basket({
     try {
       const isAddressValid = await checkAddressInZone(address);
       if (!isAddressValid) {
-        return;
-      }
-
-      const [hours, minutes] = delTimeSum.split(":").map(Number);
-      const totalMinutes = hours * 60 + minutes;
-      
-      if (totalMinutes >= 23 * 60 || totalMinutes < 11 * 60) {
-        setError("Заведение не работает в это время.");
         return;
       }
 
@@ -401,11 +354,7 @@ export default function Basket({
                     required
                   />
                   {addressError && (
-                    <p className={b.errorText}>
-                      {addressError.includes('Укажите город') 
-                        ? 'Адрес не найден в зоне доставки. Пожалуйста, укажите город (Москва, Реутов, Балашиха или Люберцы)'
-                        : addressError}
-                    </p>
+                      <p className={b.errorText}>{addressError}</p>
                   )}
                 </label>
 

@@ -279,13 +279,20 @@
   }
 
   .error {
-    border: 1px solid red;
+    border-color: #ff3333 !important;
   }
 
   .errorText {
-    color: red;
+    color: #ff3333;
+    font-size: 0.9em;
     margin-top: 5px;
-    font-size: 12px;
+  }
+
+  .errorHint {
+    display: block;
+    font-size: 0.8em;
+    color: #666;
+    margin-top: 3px;
   }
 
   &__item {
