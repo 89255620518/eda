@@ -49,7 +49,8 @@ export default function Delivery () {
 
         <div className={d.delivery__map}>
 
-            <iframe src="https://yandex.ru/map-widget/v1/?um=constructor%3A75791a82fb35f4aeb7e063ee72bd63894f7b70fdf2d5c9a962d9509054f61982&amp;source=constructor" width="100%" height="626" frameborder="0"></iframe>
+            {/* <iframe src="https://yandex.ru/map-widget/v1/?um=constructor%3A75791a82fb35f4aeb7e063ee72bd63894f7b70fdf2d5c9a962d9509054f61982&amp;source=constructor" width="100%" height="626" frameborder="0"></iframe> */}
+            <iframe src="https://yandex.ru/map-widget/v1/?um=constructor%3Ae9be772e0a333cc7e3337a0125a4bb2b0291916efeffbea32620491728b9539b&amp;source=constructor" width="581" height="486" frameborder="0"></iframe>
 
         </div>
 

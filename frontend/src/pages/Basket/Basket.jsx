@@ -1,559 +1,490 @@
+import b from './Basket.module.scss';
+import h from '../../components/Header/Header.module.scss';
+import i from '../InterCard/interCard.module.scss';
+import s from '../../Home.module.scss';
+import { useEffect, useState, useCallback, useMemo } from 'react';
+import * as turf from '@turf/turf';
+import BasketTovar from './BasketTovar';
+import ContentLogo from '../../components/Content/ContentLogo';
+import Card from '../../components/Content/Card';
+import axios from 'axios';
+import debounce from 'lodash.debounce';
 
-import b from './Basket.module.scss'
-import h from '../../components/Header/Header.module.scss'
-import i from '../InterCard/interCard.module.scss'
-import s from '../../Home.module.scss'
+const API_KEY = 'bd5f3daa-9b32-4e5a-98ad-25e37bf9c8b2';
 
-import { useEffect, useState } from 'react'
-import BasketTovar from './BasketTovar'
-import ContentLogo from '../../components/Content/ContentLogo'
-import Card from '../../components/Content/Card'
-import axios from 'axios'
-
+const deliveryZone = {
+  type: "FeatureCollection",
+  features: [
+    {
+      type: "Feature",
+      geometry: {
+        type: "Polygon",
+        coordinates: [[
+          [37.75614661733558,55.75961475739184],
+          [37.75548964670668,55.746332706428625],
+          [37.80733138254653,55.74081316118572],
+          [37.83788710764417,55.74120052327509],
+          [37.837372123513305,55.726090540293065],
+          [37.86381109002656,55.728388676172415],
+          [37.86497993032383,55.73298724336863],
+          [37.885579295558195,55.740832152679836],
+          [37.89347571889804,55.750902307186685],
+          [37.88729590932776,55.77161537648299],
+          [37.8677265123551,55.78032318014273],
+          [37.92694968740395,55.79164040409415],
+          [37.923001475734026,55.811751762348706],
+          [37.82326621572425,55.795702192040466],
+          [37.8234378771012,55.78390248826773],
+          [37.7930538133805,55.77867852246463],
+          [37.75614661733558,55.75961475739184]
+        ]]
+      }
+    }
+  ]
+};
 
 const ITEMS_PER_PAGE = 8;
 
+async function geocodeAddress(address, apiKey) {
+  try {
+    const response = await axios.get(
+      `https://geocode-maps.yandex.ru/1.x/?apikey=${apiKey}&format=json&geocode=${encodeURIComponent(address)}`
+    );
+    
+    const featureMember = response.data.response.GeoObjectCollection.featureMember;
+    if (featureMember.length === 0) {
+      throw new Error('Адрес не найден');
+    }
+    
+    const pos = featureMember[0].GeoObject.Point.pos.split(' ');
+    return {
+      longitude: parseFloat(pos[0]),
+      latitude: parseFloat(pos[1])
+    };
+  } catch (error) {
+    console.error('Ошибка геокодирования:', error);
+    throw error;
+  }
+}
+
+function isPointInDeliveryZone(point, deliveryZone) {
+  const pt = turf.point([point.longitude, point.latitude]);
+  const polygon = turf.polygon(deliveryZone.features[0].geometry.coordinates);
+  return turf.booleanPointInPolygon(pt, polygon);
+}
+
 export default function Basket({
-
-    isAddedToCart,
-
-    setIsAddedToCart,
-
-    karzinkaTovar,
-
-    setkarzinkaTovar,
-
-    addBasket,
-
-    Goods,
-
-    totalCartPrice, setTotalCartPrice,
-    isActive, address, setAddress
-
+  isAddedToCart,
+  setIsAddedToCart,
+  karzinkaTovar,
+  setkarzinkaTovar,
+  addBasket,
+  Goods,
+  totalCartPrice, 
+  setTotalCartPrice,
+  isActive, 
+  address, 
+  setAddress
 }) {
+  const [instrumentation, setInstrumentation] = useState(1);
+  const [deliveryAmount, setDeliveryAmount] = useState(150);
+  const [countInfo, setCountInfo] = useState([]);
+  const [name, setName] = useState('');
+  const [mail, setMail] = useState('');
+  const [delTime, setDelTime] = useState('');
+  const [delTimeSum, setDelTimeSum] = useState('');
+  const [oplata, setOplata] = useState('Оплата онлайн');
+  const [addressError, setAddressError] = useState('');
+  const [error, setError] = useState('');
+  const [isLoading, setIsLoading] = useState(false);
+  const [goodDisc, setGoodsDisc] = useState('');
+  const [goodId, setGoodId] = useState([]);
+  const [countGood, setCountGood] = useState([]);
+  const [priceGood, setPriceGood] = useState([]);
+  const [finalPrice, setFinalPrice] = useState(0);
+  const [currentPage, setCurrentPage] = useState(1);
+  const [currentGoods, setCurrentGoods] = useState([]);
 
-
-
-    async function removeBasket(id) {
-        try {
-            await axios.delete(`https://tyteda.ru/api/goods/${id}/shopping_cart/ `, {
-                headers: {
-                    'content-type': 'application/json',
-                    authorization: `Token ${localStorage.getItem('token')}`,
-                },
-            });
-            setkarzinkaTovar((prevKarzinkaTovar) =>
-                prevKarzinkaTovar.filter((item) => item.id !== id)
-            );
-        } catch (err) {
-
-        }
+  const checkAddressInZone = useCallback(async (address) => {
+    if (!address || address.length < 5) {
+      setAddressError('Пожалуйста, укажите более точный адрес');
+      return false;
     }
 
-    const [instrumentation, setInstrumentation] = useState(1);
-    const [deliveryZone, setDeliveryZone] = useState(1); 
-
-    const [delivery_amount, setdelivery_amount] = useState(150);
-
-    const [countInfo, setCountInfo] = useState([]);
-
-    const increaseCount = () => {
-        setInstrumentation(instrumentation + 1);
-    };
-
-    const decreaseCount = () => {
-        if (instrumentation > 0) {
-            setInstrumentation(instrumentation - 1);
-        }
-    };
-
-    // Функция для рассчета общей цены корзины
-    const calculateTotalCartPrice = () => {
-        const totalKarzinkaPrice = karzinkaTovar.reduce((total, item) => total + item.price * item.count, 0);
-        const totalCountInfoPrice = countInfo.reduce((total, item) => total + item.count * item.goods.price, 0);
-        let dostavka = 150;
-        if (totalKarzinkaPrice + totalCountInfoPrice >= 1000) {
-            dostavka = 0; // Бесплатная доставка
-        }
-        return totalKarzinkaPrice + totalCountInfoPrice + dostavka;
-    };
-
-    // useEffect(() => {
-    //     setTotalCartPrice(calculateTotalCartPrice());
-    // }, [karzinkaTovar, countInfo, setTotalCartPrice]);
-    useEffect(() => {
-        setTotalCartPrice(calculateTotalCartPrice());
-    }, [karzinkaTovar, countInfo, deliveryZone]);
-
-
-    const [name, setName] = useState('')
-
-    const [mail, setMail] = useState('')
-
-    const [delTime, setDelTime] = useState('')
-
-    const [delTimeSum, setDelTimeSum] = useState('')
-
-    const [oplata, setOplata] = useState('')
-
-    const deliveryTime = delTime + " " + delTimeSum;
-
-    const tokenTwo = localStorage.getItem('token')
-
-    // const [lastName, setLastName] = useState('')
-
-    const [error, setError] = useState('');
-
-    const [modal, setmodal] = useState(false)
-
-    const [goodDisc, setGoodsDisc] = useState('')
-
-    const [goodId, setGoodId] = useState([])
-
-    const [countGood, setCountGood] = useState([])
-
-    const [priceGood, setPriceGood] = useState([])
-
-    const [finalPrice, setFinalPrice] = useState('')
-
-
-
-    // useEffect(() => {
-
-    //     setGoodsDisc(karzinkaTovar.map(el => el.title))
-    //     setGoodId(karzinkaTovar.map(el => el.id))
-    //     setCountGood(karzinkaTovar.map(el => el.count))
-
-    //     let priceGood = karzinkaTovar.map(el => el.price * el.count)
-    //     setPriceGood(priceGood)
-
-    //     let totalPrice = priceGood.reduce((prev, curr) => prev + curr, 0) + 150
-    //     setFinalPrice(totalPrice)
-
-    //     console.log(address, 'address')
-    // }, [address, karzinkaTovar])
-
-    useEffect(() => {
-        setGoodsDisc(karzinkaTovar.map(el => el.title));
-        setGoodId(karzinkaTovar.map(el => el.id));
-        setCountGood(karzinkaTovar.map(el => el.count));
-    
-        let priceGood = karzinkaTovar.map(el => el.price * el.count);
-        setPriceGood(priceGood);
-    
-        // Рассчитываем общую цену без добавления стоимости доставки
-        let totalPrice = priceGood.reduce((prev, curr) => prev + curr, 0);
-        
-        // Условие для бесплатной доставки
-        let dostavka = totalPrice >= 1000 ? 0 : 150;
-        setdelivery_amount(dostavka);
-    
-        // Обновляем общую цену с учетом доставки
-        totalPrice += dostavka;
-        setFinalPrice(totalPrice);
-    
-        console.log(address, 'address');
-    }, [address, karzinkaTovar]);
-
-
-    const handleTimeChange = (event) => {
-        const selectedTime = event.target.value;
-        setDelTimeSum(selectedTime);
-    
-        // Проверка, находится ли время в диапазоне с 23:00 до 11:00
-        const [hours, minutes] = selectedTime.split(":").map(Number);
-        const totalMinutes = hours * 60 + minutes;
-    
-        if (totalMinutes >= 23 * 60 || totalMinutes < 12 * 60) {
-          setError("Заведение не работает в это время.");
-        } else {
-          setError(""); // Сбросить сообщение об ошибке, если время допустимо
-        }
-      };
-
-    const handleSubmit = (e) => {
-        e.preventDefault();
-
-        axios.request({
-            url: 'https://tyteda.ru/api/send-order/',
-            data: {
-                decription: `${goodDisc}`,
-                goods_id: goodId,
-                count_goods: countGood,
-                price_goods: priceGood,
-                address: `${address}`,
-                delivery_time: deliveryTime,
-                final_price: `${finalPrice}`,
-            },
-            headers: {
-                'Content-Type': 'application/json',
-                authorization: `Token ${tokenTwo}`,
-            },
-            method: 'POST',
-
-        })
-            .then(response => {
-                axios.request({
-                    url: 'https://tyteda.ru/api/payment/',
-                    method: 'POST',
-                    data: {
-                        "service_name": `${goodDisc}`,
-                        "num_order": goodId,
-                        "price": `${finalPrice}`
-                    },
-                    headers: {
-                        authorization: `Token ${tokenTwo}`,
-                        'Content-Type': 'application/json',
-                    },
-                })
-                    .then(response => {
-
-                        const redirectUrl = response.data.success;
-                        if (redirectUrl) {
-                            window.location.href = redirectUrl;
-                        }
-                    })
-
-            })
-            .then((res) => {
-                setAddress(address); // Обновите состояние адреса доставки
-                // window.location.reload();
-            })
-            .then((res) => {
-                axios.patch(
-                    'https://tyteda.ru/api/users/me/',
-                    {
-                        delivery_address: address // Обновление адреса доставки в модели пользователя
-                    },
-                    {
-                        headers: {
-                            'Content-Type': 'application/json',
-                            authorization: `Token ${localStorage.getItem('token')}`,
-                        },
-                    }
-                )
-                    .then(() => {
-                        setAddress(address); // Обновите состояние адреса доставки
-                        // window.location.reload();
-                    })
-                    .catch((userError) => {
-                        console.error('Ошибка при обновлении адреса пользователя', userError);
-                    });
-            })
-            .catch((err) => {
-                if (err.response.status === 400) {
-                    const errorResponse = err.response.data.error;
-                    setError(errorResponse || null);
-
-                } else {
-                    setError('Произошла неизвестная ошибка.');
-                    console.log(err, 'error on payment');
-                }
-                setmodal(false);
-
-            });
-
+    try {
+      const coords = await geocodeAddress(address, API_KEY);
+      const isInZone = isPointInDeliveryZone(coords, deliveryZone);
+      
+      if (!isInZone) {
+        setAddressError('Ваш адрес вне зоны доставки');
+        return false;
+      } else {
+        setAddressError('');
+        return true;
+      }
+    } catch (error) {
+      setAddressError('Не удалось проверить адрес. Пожалуйста, укажите более точный адрес.');
+      return false;
     }
+  }, []);
 
+  const debouncedCheckAddress = useMemo(
+    () => debounce(checkAddressInZone, 500),
+    [checkAddressInZone]
+  );
 
+  const handleAddressChange = async (event) => {
+    const newAddress = event.target.value;
+    setAddress(newAddress);
+    
+    if (newAddress.length > 5) {
+      await debouncedCheckAddress(newAddress);
+    } else {
+      setAddressError('');
+    }
+  };
 
-    const fetchDeliveryAddress = async () => {
-        try {
+  const calculatePrices = useCallback(() => {
+    const goodsPrice = karzinkaTovar.reduce((total, item) => total + item.price * item.count, 0);
+    const delivery = goodsPrice >= 1000 ? 0 : 150;
+    setDeliveryAmount(delivery);
+    const totalPrice = goodsPrice + delivery;
+    setFinalPrice(totalPrice);
+    setTotalCartPrice(totalPrice);
+  }, [karzinkaTovar, setTotalCartPrice]);
 
-            const response = await axios.get('https://tyteda.ru/api/users/me/', {
-                headers: {
-                    Authorization: `Token ${tokenTwo}`,
-                    'Content-Type': 'application/json',
-                }
-            });
-            const address = response.data.delivery_address;
-            const name = response.data.first_name;
-            const mail = response.data.email;
-            // Получение адреса доставки из сервера
-            setAddress(address);
-            setName(name);
-            setMail(mail)
+  useEffect(() => {
+    calculatePrices();
+  }, [calculatePrices]);
 
+  useEffect(() => {
+    setGoodsDisc(karzinkaTovar.map(el => el.title));
+    setGoodId(karzinkaTovar.map(el => el.id));
+    setCountGood(karzinkaTovar.map(el => el.count));
+    setPriceGood(karzinkaTovar.map(el => el.price * el.count));
+  }, [karzinkaTovar]);
 
-        } catch (error) {
-            console.error('Ошибка запроса', error);
+  const handleTimeChange = (event) => {
+    const selectedTime = event.target.value;
+    setDelTimeSum(selectedTime);
+  
+    const [hours, minutes] = selectedTime.split(":").map(Number);
+    const totalMinutes = hours * 60 + minutes;
+  
+    if (totalMinutes >= 23 * 60 || totalMinutes < 11 * 60) {
+      setError("Заведение не работает в это время.");
+    } else {
+      setError("");
+    }
+  };
 
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setIsLoading(true);
+    setError('');
+
+    try {
+      const isAddressValid = await checkAddressInZone(address);
+      if (!isAddressValid) {
+        return;
+      }
+
+      const deliveryTime = `${delTime} ${delTimeSum}`;
+      
+      const response = await axios.post(
+        'https://tyteda.ru/api/send-order/',
+        {
+          decription: goodDisc.join(', '),
+          goods_id: goodId,
+          count_goods: countGood,
+          price_goods: priceGood,
+          address: address,
+          delivery_time: deliveryTime,
+          final_price: finalPrice,
+        },
+        {
+          headers: {
+            'Content-Type': 'application/json',
+            authorization: `Token ${localStorage.getItem('token')}`,
+          },
         }
-
-    };
-
-    useEffect(() => {
-        fetchDeliveryAddress()
-
-
-    }, []);
-
-    const [currentPage, setCurrentPage] = useState(1);
-        const [currentGoods, setCurrentGoods] = useState([]);
-    
-        useEffect(() => {
-            // Загружаем первые 8 товаров при первом рендере
-            setCurrentGoods(Goods.slice(0, ITEMS_PER_PAGE));
-        }, [Goods]);
-    
-        const loadMoreGoods = () => {
-            const nextPage = currentPage + 1;
-            const indexOfLastProduct = nextPage * ITEMS_PER_PAGE;
-            const indexOfFirstProduct = indexOfLastProduct - ITEMS_PER_PAGE;
-    
-            // Получаем новые товары для следующей страницы
-            const newGoods = Goods.slice(indexOfFirstProduct, indexOfLastProduct);
-            setCurrentGoods((prevGoods) => [...prevGoods, ...newGoods]);
-            setCurrentPage(nextPage);
-        };
-
-    return (
-
-        <>
-            <section className={b.section__basket}>
-                <div className={h.container}>
-
-                    <form className={b.basket} onSubmit={handleSubmit}>
-
-                        <div className={b.basket__item}>
-
-                            <p className={b.basket__item__title}>
-                                Личные данные
-                            </p>
-
-                            <div className={b.basket__item__form}>
-
-                                <label className={b.basket__item__form__label}>
-
-                                    <p className={b.basket__item__form__label__text}>
-                                        Имя
-                                    </p>
-
-                                    <input type="text" placeholder="ФИО" className={b.basket__item__form__label__inp}
-
-                                        value={name}
-                                        onChange={(event) => setName(event.target.value)}
-
-                                    />
-
-                                </label>
-
-                                <label className={b.basket__item__form__label}>
-
-                                    <p className={b.basket__item__form__label__text}>
-                                        Почта
-                                    </p>
-
-                                    <input type="text" placeholder="example@mail.ru" className={b.basket__item__form__label__inp}
-
-                                        value={mail}
-                                        onChange={(event) => setMail(event.target.value)}
-
-                                    />
-
-                                </label>
-
-                                <label className={b.basket__item__form__label}>
-
-                                    <p className={b.basket__item__form__label__text}>
-                                        Адрес
-                                    </p>
-
-                                    <input type="text" required placeholder='Реутовских Ополченцев д 14, кв. 551' className={b.basket__item__form__label__inp}
-
-                                        value={address}
-                                        onChange={(event) => setAddress(event.target.value)}
-
-                                    />
-
-                                </label>
-
-
-                                <label className={b.basket__item__form__label}>
-
-                                    <p className={b.basket__item__form__label__text}>
-                                        Время доставки
-                                    </p>
-
-                                    <select className={b.basket__item__form__label__select}
-
-                                        value={delTime}
-                                        onChange={(event) => setDelTime(event.target.value)}
-
-                                    >
-                                        <option value="">Выберете</option>
-                                        <option value="Сегодня">Сегодня</option>
-                                        <option value="Завтра">Завтра</option>
-                                    </select>
-
-                                </label>
-
-
-                                <label className={b.basket__item__form__label}>
-
-                                    <p className={b.basket__item__form__label__text}>
-
-                                    </p>
-
-                                    <input type="time"
-
-
-                                        className={b.basket__item__form__label__time}
-
-                                        value={delTimeSum}
-                                        // onChange={(event) => setDelTimeSum(event.target.value)}
-                                        onChange={handleTimeChange}
-                                    />
-                                </label>
-                                {error && (
-                                    <p style={{ color: "red", marginTop: "5px" }}>{error}</p>
-                                )}
-
-                                <label className={b.basket__item__form__labelTwo}>
-
-                                    <p className={b.basket__item__form__label__text}>
-                                        Способ оплаты
-                                    </p>
-
-                                    <div className={b.basket__item__form__labelTwo__fl}>
-
-                                        <select type="text" className={b.basket__item__form__label__selectTwo}
-
-                                            value={oplata}
-                                            onChange={(event) => setOplata(event.target.value)}
-                                        >
-                                            <option value="Оптала онлайн">Оплата онлайн</option>
-
-
-                                        </select>
-
-                                    </div>
-
-                                </label>
-
-
-                            </div>
-
-                        </div>
-
-                        <div className={b.basket__item}>
-
-
-                            <p className={b.basket__item__title}>
-                                Ваш заказ
-                            </p>
-
-                            <div className={b.basket__item__formTwo}>
-
-                                <div className={b.basket__item__map}>
-
-                                    {karzinkaTovar.length === 0 ? (
-
-                                        <p className={b.basket__item__map__text}>Пока что нет выбранных товаров.</p>
-
-                                    ) : (
-
-                                        karzinkaTovar.map((info, index) => {
-                                            return (
-                                                <BasketTovar
-                                                    countInfo={countInfo}
-                                                    setCountInfo={setCountInfo}
-                                                    {...info}
-                                                    setkarzinkaTovar={setkarzinkaTovar}
-                                                    removeBasket={removeBasket}
-                                                    karzinkaTovar={karzinkaTovar}
-                                                    setTotalCartPrice={setTotalCartPrice}
-                                                    key={index}
-                                                />
-                                            );
-                                        })
-
-                                    )}
-
-                                </div>
-
-                                <div className={b.basket__item__pribor}>
-
-                                    <p className={b.basket__item__pribor__title}>
-                                        Приборы
-                                    </p>
-
-                                    <div className={h.nav__kar__item__fun}>
-
-                                        <div className={h.nav__kar__item__fun__add} onClick={decreaseCount}>
-                                            -
-                                        </div>
-
-                                        <h3>{instrumentation}</h3>
-
-                                        <div className={h.nav__kar__item__fun__add} onClick={increaseCount}>
-                                            +
-                                        </div>
-
-                                    </div>
-
-                                </div>
-
-                                <div className={b.basket__item__priborTwo}>
-                                    <p className={b.basket__item__pribor__title}>
-                                        Доставка
-                                    </p>
-
-                                    <p className={b.basket__item__pribor__title}>
-                                        {delivery_amount} руб.
-                                    </p>
-                                </div>
-
-                                <div className={b.basket__item__footer}>
-
-                                    <p className={b.basket__item__footer__price}>
-                                        {totalCartPrice} руб.
-                                    </p>
-
-                                    <button className={b.basket__item__footer__button} onClick={handleSubmit}>
-                                        Заказать
-                                    </button>
-
-                                </div>
-                                <div style={{
-                                    width: '100%', display: 'flex', justifyContent: 'end'
-                                    , padding: '10px'
-                                }}>
-                                    {error && <p style={{ color: 'red', fontSize: '16px', padding: '0 15px' }}>{error}</p>}
-                                </div>
-
-                            </div>
-
-
-                        </div>
-
-                    </form>
-
+      );
+
+      const paymentResponse = await axios.post(
+        'https://tyteda.ru/api/payment/',
+        {
+          service_name: goodDisc.join(', '),
+          num_order: goodId,
+          price: finalPrice
+        },
+        {
+          headers: {
+            authorization: `Token ${localStorage.getItem('token')}`,
+            'Content-Type': 'application/json',
+          },
+        }
+      );
+
+      await axios.patch(
+        'https://tyteda.ru/api/users/me/',
+        { delivery_address: address },
+        {
+          headers: {
+            'Content-Type': 'application/json',
+            authorization: `Token ${localStorage.getItem('token')}`,
+          },
+        }
+      );
+
+      if (paymentResponse.data.success) {
+        window.location.href = paymentResponse.data.success;
+      }
+    } catch (err) {
+      if (err.response?.status === 400) {
+        setError(err.response.data.error || 'Ошибка при оформлении заказа');
+      } else {
+        setError('Произошла ошибка при обработке заказа. Пожалуйста, попробуйте позже.');
+      }
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  const fetchDeliveryAddress = useCallback(async () => {
+    try {
+      const token = localStorage.getItem('token');
+      if (!token) return;
+
+      const response = await axios.get('https://tyteda.ru/api/users/me/', {
+        headers: {
+          Authorization: `Token ${token}`,
+          'Content-Type': 'application/json',
+        }
+      });
+      
+      setAddress(response.data.delivery_address || '');
+      setName(response.data.first_name || '');
+      setMail(response.data.email || '');
+
+      if (response.data.delivery_address) {
+        await checkAddressInZone(response.data.delivery_address);
+      }
+    } catch (error) {
+      console.error('Ошибка запроса', error);
+    }
+  }, [checkAddressInZone, setAddress]);
+
+  useEffect(() => {
+    fetchDeliveryAddress();
+  }, [fetchDeliveryAddress]);
+
+  useEffect(() => {
+    setCurrentGoods(Goods.slice(0, ITEMS_PER_PAGE));
+  }, [Goods]);
+
+  const loadMoreGoods = () => {
+    const nextPage = currentPage + 1;
+    const newGoods = Goods.slice(
+      currentPage * ITEMS_PER_PAGE,
+      nextPage * ITEMS_PER_PAGE
+    );
+    setCurrentGoods(prev => [...prev, ...newGoods]);
+    setCurrentPage(nextPage);
+  };
+
+  const removeBasket = async (id) => {
+    try {
+      await axios.delete(`https://tyteda.ru/api/goods/${id}/shopping_cart/`, {
+        headers: {
+          'content-type': 'application/json',
+          authorization: `Token ${localStorage.getItem('token')}`,
+        },
+      });
+      setkarzinkaTovar(prev => prev.filter(item => item.id !== id));
+    } catch (err) {
+      setError('Не удалось удалить товар из корзины');
+    }
+  };
+
+  return (
+    <>
+      <section className={b.section__basket}>
+        <div className={h.container}>
+          <form className={b.basket} onSubmit={handleSubmit}>
+            <div className={b.basket__item}>
+              <p className={b.basket__item__title}>Личные данные</p>
+              <div className={b.basket__item__form}>
+                <label className={b.basket__item__form__label}>
+                  <p className={b.basket__item__form__label__text}>Имя</p>
+                  <input 
+                    type="text" 
+                    placeholder="ФИО" 
+                    className={b.basket__item__form__label__inp}
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    required
+                  />
+                </label>
+
+                <label className={b.basket__item__form__label}>
+                  <p className={b.basket__item__form__label__text}>Почта</p>
+                  <input 
+                    type="email" 
+                    placeholder="example@mail.ru" 
+                    className={b.basket__item__form__label__inp}
+                    value={mail}
+                    onChange={(e) => setMail(e.target.value)}
+                    required
+                  />
+                </label>
+
+                <label className={b.basket__item__form__label}>
+                  <p className={b.basket__item__form__label__text}>Адрес</p>
+                  <input 
+                    type="text" 
+                    placeholder="Реутовских Ополченцев д 14, кв. 551" 
+                    className={`${b.basket__item__form__label__inp} ${addressError ? b.error : ''}`}
+                    value={address}
+                    onChange={handleAddressChange}
+                    required
+                  />
+                  {addressError && (
+                    <p className={b.errorText}>{addressError}</p>
+                  )}
+                </label>
+
+                <label className={b.basket__item__form__label}>
+                  <p className={b.basket__item__form__label__text}>Время доставки</p>
+                  <select 
+                    className={b.basket__item__form__label__select}
+                    value={delTime}
+                    onChange={(e) => setDelTime(e.target.value)}
+                    required
+                  >
+                    <option value="">Выберите</option>
+                    <option value="Сегодня">Сегодня</option>
+                    <option value="Завтра">Завтра</option>
+                  </select>
+                </label>
+
+                <label className={b.basket__item__form__label}>
+                  <input 
+                    type="time"
+                    className={b.basket__item__form__label__time}
+                    value={delTimeSum}
+                    onChange={handleTimeChange}
+                    required
+                  />
+                  {error && !addressError && (
+                    <p className={b.errorText}>{error}</p>
+                  )}
+                </label>
+
+                <label className={b.basket__item__form__labelTwo}>
+                  <p className={b.basket__item__form__label__text}>Способ оплаты</p>
+                  <div className={b.basket__item__form__labelTwo__fl}>
+                    <select 
+                      className={b.basket__item__form__label__selectTwo}
+                      value={oplata}
+                      onChange={(e) => setOplata(e.target.value)}
+                    >
+                      <option value="Оплата онлайн">Оплата онлайн</option>
+                    </select>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <div className={b.basket__item}>
+              <p className={b.basket__item__title}>Ваш заказ</p>
+              <div className={b.basket__item__formTwo}>
+                <div className={b.basket__item__map}>
+                  {karzinkaTovar.length === 0 ? (
+                    <p className={b.basket__item__map__text}>Пока что нет выбранных товаров.</p>
+                  ) : (
+                    karzinkaTovar.map((info, index) => (
+                      <BasketTovar
+                        key={info.id}
+                        {...info}
+                        setkarzinkaTovar={setkarzinkaTovar}
+                        removeBasket={removeBasket}
+                        karzinkaTovar={karzinkaTovar}
+                        setTotalCartPrice={setTotalCartPrice}
+                      />
+                    ))
+                  )}
                 </div>
-            </section>
 
-            <section className={i.section__mycard}>
-
-                <ContentLogo Title='Что-нибудь еще?' />
-
-                <div className={h.container}>
-                    <div className={s.mycard}>
-                        {currentGoods.map((info, index) => {
-                            return <Card addBasket={addBasket} isAddedToCart={karzinkaTovar.some((item) => item.id === info.id)} {...info} key={index} isActive={isActive} />
-                        })}
+                <div className={b.basket__item__pribor}>
+                  <p className={b.basket__item__pribor__title}>Приборы</p>
+                  <div className={h.nav__kar__item__fun}>
+                    <div 
+                      className={h.nav__kar__item__fun__add} 
+                      onClick={() => setInstrumentation(prev => Math.max(0, prev - 1))}
+                    >
+                      -
                     </div>
-
-                    <div className={s.pagination__container}>
-                        {currentGoods.length < Goods.length && (
-                            <button className={s.pagination__container_btn} onClick={loadMoreGoods}>
-                                Загрузить еще товары
-                            </button>
-                        )}
+                    <h3>{instrumentation}</h3>
+                    <div 
+                      className={h.nav__kar__item__fun__add} 
+                      onClick={() => setInstrumentation(prev => prev + 1)}
+                    >
+                      +
                     </div>
+                  </div>
                 </div>
-            </section>
 
-        </>
+                <div className={b.basket__item__priborTwo}>
+                  <p className={b.basket__item__pribor__title}>Доставка</p>
+                  <p className={b.basket__item__pribor__title}>
+                    {deliveryAmount} руб.
+                  </p>
+                </div>
 
-    )
+                <div className={b.basket__item__footer}>
+                  <p className={b.basket__item__footer__price}>
+                    {totalCartPrice} руб.
+                  </p>
+                  <button 
+                    className={b.basket__item__footer__button} 
+                    type="submit"
+                    disabled={isLoading || karzinkaTovar.length === 0}
+                  >
+                    {isLoading ? 'Обработка...' : 'Заказать'}
+                  </button>
+                </div>
+              </div>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <section className={i.section__mycard}>
+        <ContentLogo Title='Что-нибудь еще?' />
+        <div className={h.container}>
+          <div className={s.mycard}>
+            {currentGoods.map((info) => (
+              <Card 
+                key={info.id}
+                addBasket={addBasket} 
+                isAddedToCart={karzinkaTovar.some(item => item.id === info.id)} 
+                {...info} 
+                isActive={isActive} 
+              />
+            ))}
+          </div>
+          {currentGoods.length < Goods.length && (
+            <div className={s.pagination__container}>
+              <button 
+                className={s.pagination__container_btn} 
+                onClick={loadMoreGoods}
+              >
+                Загрузить еще товары
+              </button>
+            </div>
+          )}
+        </div>
+      </section>
+    </>
+  );
 }
