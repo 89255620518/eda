@@ -110,17 +110,52 @@ export default function Basket({
       setAddressError('Пожалуйста, укажите более точный адрес');
       return false;
     }
-
+  
+    // Список городов, которые входят в зону доставки
+    const deliveryCities = ['Реутов', 'Балашиха', 'Люберцы'];
+    
     try {
-      const coords = await geocodeAddress(address, API_KEY);
-      const isInZone = isPointInDeliveryZone(coords, deliveryZone);
-      
-      if (!isInZone) {
-        setAddressError('Ваш адрес вне зоны доставки');
+      // Проверяем, есть ли в адресе указание города
+      const hasCity = deliveryCities.some(city => 
+        address.toLowerCase().includes(city.toLowerCase())
+      );
+  
+      let coords;
+      if (!hasCity) {
+        // Если город не указан, пробуем добавить каждый город по очереди и проверяем
+        for (const city of deliveryCities) {
+          try {
+            const fullAddress = `${address}, ${city}`;
+            coords = await geocodeAddress(fullAddress, API_KEY);
+            const isInZone = isPointInDeliveryZone(coords, deliveryZone);
+            
+            if (isInZone) {
+              // Если нашли подходящий город, обновляем адрес
+              setAddress(fullAddress);
+              setAddressError('');
+              return true;
+            }
+          } catch (error) {
+            // Продолжаем пробовать другие города
+            continue;
+          }
+        }
+        
+        // Если ни один город не подошел
+        setAddressError('Адрес не найден в зоне доставки. Укажите город (Москва, Реутов, Балашиха или Люберцы)');
         return false;
       } else {
-        setAddressError('');
-        return true;
+        // Если город указан, проверяем как есть
+        coords = await geocodeAddress(address, API_KEY);
+        const isInZone = isPointInDeliveryZone(coords, deliveryZone);
+        
+        if (!isInZone) {
+          setAddressError('Ваш адрес вне зоны доставки');
+          return false;
+        } else {
+          setAddressError('');
+          return true;
+        }
       }
     } catch (error) {
       setAddressError('Не удалось проверить адрес. Пожалуйста, укажите более точный адрес.');
@@ -161,7 +196,10 @@ export default function Basket({
     setGoodsDisc(karzinkaTovar.map(el => el.title));
     setGoodId(karzinkaTovar.map(el => el.id));
     setCountGood(karzinkaTovar.map(el => el.count));
-    setPriceGood(karzinkaTovar.map(el => el.price * el.count));
+    let priceGoods =  karzinkaTovar.map(el => el.price * el.count);
+    setPriceGood(priceGoods);
+    let totalPrice = priceGoods.reduce((prev, curr) => prev + curr, 0)
+    setFinalPrice(totalPrice)
   }, [karzinkaTovar]);
 
   console.log(karzinkaTovar, 'korzinka')
@@ -185,8 +223,16 @@ export default function Basket({
     setError('');
 
     try {
-      const isAddressValid = await checkAddressInZone(address);
+      const isAddressValid = await handleTimeChange(address);
       if (!isAddressValid) {
+        return;
+      }
+
+      const [hours, minutes] = delTimeSum.split(":").map(Number);
+      const totalMinutes = hours * 60 + minutes;
+      
+      if (totalMinutes >= 23 * 60 || totalMinutes < 11 * 60) {
+        setError("Заведение не работает в это время.");
         return;
       }
 
@@ -358,7 +404,11 @@ export default function Basket({
                     required
                   />
                   {addressError && (
-                    <p className={b.errorText}>{addressError}</p>
+                    <p className={b.errorText}>
+                      {addressError.includes('Укажите город') 
+                        ? 'Адрес не найден в зоне доставки. Пожалуйста, укажите город (Москва, Реутов, Балашиха или Люберцы)'
+                        : addressError}
+                    </p>
                   )}
                 </label>
 
