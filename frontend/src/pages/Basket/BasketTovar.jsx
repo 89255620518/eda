@@ -10,6 +10,7 @@ export default function BasketTovar({
   removeBasket,
   setkarzinkaTovar,
   karzinkaTovar,
+  calculatePrices,
   ...info
 }) {
   const [count, setCount] = useState(info.count || 1);
@@ -50,6 +51,8 @@ export default function BasketTovar({
             item.id === info.id ? { ...item, count: newCount } : item
           );
           setkarzinkaTovar(updatedKarzinkaTovar);
+
+          calculatePrices();
         }
       }
     } catch (error) {

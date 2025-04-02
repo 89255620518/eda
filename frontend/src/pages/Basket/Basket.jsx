@@ -191,14 +191,21 @@ export default function Basket({
       }
 
       const deliveryTime = `${delTime} ${delTimeSum}`;
+
+      const currentGoods = karzinkaTovar.map(item => ({
+        id: item.id,
+        count: item.count,
+        price: item.price * item.count,
+        title: item.title,
+      }));
       
       const response = await axios.post(
         'https://tyteda.ru/api/send-order/',
         {
-          decription: goodDisc.join(', '),
-          goods_id: goodId,
-          count_goods: countGood,
-          price_goods: priceGood,
+          decription: currentGoods.map(item => item.title).join(', '),
+          goods_id: currentGoods.map(item => item.id),
+          count_goods: currentGoods.map(item => item.count), // Теперь здесь точно актуальные данные
+          price_goods: currentGoods.map(item => item.price),
           address: address,
           delivery_time: deliveryTime,
           final_price: finalPrice,
@@ -302,6 +309,7 @@ export default function Basket({
         },
       });
       setkarzinkaTovar(prev => prev.filter(item => item.id !== id));
+      calculatePrices();
     } catch (err) {
       setError('Не удалось удалить товар из корзины');
     }
@@ -411,6 +419,7 @@ export default function Basket({
                         removeBasket={removeBasket}
                         karzinkaTovar={karzinkaTovar}
                         setTotalCartPrice={setTotalCartPrice}
+                        calculatePrices={calculatePrices}
                       />
                     ))
                   )}
