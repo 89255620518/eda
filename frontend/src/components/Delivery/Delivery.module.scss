@@ -20,6 +20,7 @@
 
         width: 100%;
         border-radius: 30px !important;
+        position: relative;
 
         @media screen and (max-width: 770px) {
             //    height: 450px !important;
@@ -31,23 +32,28 @@
         @media screen and (max-width: 550px) {
             height: 300px !important;
         }
-    }
 
-    &__map iframe {
-
-
-        @media screen and (max-width: 770px) {
-            height: 200px !important;
-            display: block;
+        &_iframe {
+            position: absolute;
+            width: 100%;
+            height: 100%;
         }
     }
+
+    // &__map iframe {
+
+
+    //     @media screen and (max-width: 770px) {
+    //         height: 200px !important;
+    //         display: block;
+    //     }
+    // }
 
     &__info {
         max-width: 450px;
         width: 100%;
         border-radius: 15px 0px 0px 0px;
         background: var(--unnamed, #666);
-        height: 630px;
         padding: 50px;
 
         @media screen and (max-width: 992px) {

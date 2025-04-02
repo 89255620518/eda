@@ -278,6 +278,16 @@
     }
   }
 
+  .error {
+    border: 1px solid red;
+  }
+
+  .errorText {
+    color: red;
+    margin-top: 5px;
+    font-size: 12px;
+  }
+
   &__item {
 
     &__map {

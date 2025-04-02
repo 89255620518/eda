@@ -164,6 +164,7 @@ export default function Basket({
     setPriceGood(karzinkaTovar.map(el => el.price * el.count));
   }, [karzinkaTovar]);
 
+  console.log(karzinkaTovar, 'korzinka')
   const handleTimeChange = (event) => {
     const selectedTime = event.target.value;
     setDelTimeSum(selectedTime);
