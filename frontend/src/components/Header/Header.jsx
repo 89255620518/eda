@@ -33,461 +33,336 @@ import * as Scroll from 'react-scroll';
 
 
 export default function Header({ isActive, setIsActive, token, handlePoiskCard, address, setAddress }) {
-
-
-
     const [header, setHeader] = useState(false)
-
     const [adminka, setAdminka] = useState(false)
-
     const [karzinka, setkarzinka] = useState(false)
-
     const [danniy, setDanniy] = useState(false)
-
     const [danniyTwo, setDanniyTwo] = useState(false)
-
-
     const [changes, setChanges] = useState(false)
-
     const [zakaz, setZakaz] = useState(false)
-
     const [loveOn, setLovaOn] = useState(false)
-
-
-
-    const burgerActive = () => {
-        setHeader(!header)
-    }
-
-    const burgerClose = () => {
-        setHeader(false)
-
-
-        setDanniyTwo(false)
-    }
-
-    const adminkaActive = () => {
-        setAdminka(!adminka)
-
-
-    }
-
-    const handleKarzinka = () => {
-        setkarzinka(prev => !prev)
-
-    };
-
-
-    //избранное
-
-    const handleLove = () => {
-        setLovaOn(!loveOn)
-
-
-    }
-
-    const handleDanniy = () => {
-        setAdminka(false)
-        setDanniyTwo(true)
-    }
-
-    const handleDanniyPath = () => {
-        setDanniyTwo(false)
-        setDanniy(true)
-
-    }
-
-
-    const handleChanges = () => {
-        setChanges(true)
-    }
-
-    const handleZakaz = () => {
-        setAdminka(false)
-        setZakaz(true)
-    }
-
-    const [togglerPersonalInfo, setTogglerPersonalInfo] = useState(false)
-    // кнопка закрыть
-    const handleDanniyExit = () => {
-        setDanniy(false)
-        setChanges(false)
-        setZakaz(false)
-        setAdminka(true)
-        setDanniyTwo(false)
-        setTogglerPersonalInfo(false)
-    }
-
-
-
-    const [HeaderScroll, setHeaderScroll] = useState(false)
-
-    const changeBackground = () => {
-
-
-        if (window.scrollY >= 800) {
-
-            setHeaderScroll(true)
-
-        } else {
-
-            setHeaderScroll(false)
-
-        }
-    }
-
-    useEffect(() => {
-
-        changeBackground()
-
-        window.addEventListener("scroll", changeBackground)
-
-    })
-
-    const closeWindowsOnScroll = () => {
-
-        if (window.scrollY >= 800) {
-            setAdminka(false);
-            setkarzinka(false);
-            setDanniy(false)
-            setZakaz(false)
-            setLovaOn(false)
-            setDanniyTwo(false)
-        }
-    };
-
-    useEffect(() => {
-
-        changeBackground();
-
-        window.addEventListener('scroll', changeBackground);
-        window.addEventListener('scroll', closeWindowsOnScroll);
-
-
-        return () => {
-
-            window.removeEventListener('scroll', changeBackground);
-
-            window.removeEventListener('scroll', closeWindowsOnScroll);
-
-        };
-
-    }, []);
-
-    let scrollWithOffset = (el) => {
-
-        const yCoordinate = el.getBoundingClientRect().top + window.pageYOffset;
-
-        const yOffset = -150;
-
-        window.scrollTo({ top: yCoordinate + yOffset, behavior: 'smooth' });
-
-    }
-
-    const location = useLocation()
-
-    const signOut = () => {
-        setIsActive(false);
-        setAdminka(false);
-        localStorage.setItem('isAuthorized', 'false');
-        localStorage.setItem('token', '') // Сохраняем состояние в localStorage
-
-    };
-
     const [meuser, setMeUser] = useState([])
-
-
-
-    useEffect(() => {
-        // Проверяем наличие токена
-        if (tokenTwo) {
-            axios.get('https://tyteda.ru/api/users/me/', {
-                headers: {
-                    'Content-Type': 'application/json',
-                    'Authorization': `Token ${tokenTwo}`
-                }
-            })
-                .then((res) => {
-                    setMeUser(res.data);
-                })
-                .catch((error) => {
-                    // Обработка ошибки авторизации
-                    console.error("Ошибка при выполнении GET-запроса:", error);
-                });
-        } else {
-            // Действия, если нет токена
-            console.log("Пользователь не авторизован");
-        }
-    }, []);
-
     const [phoneTel, setPhoneTel] = useState('')
-
     const [firstName, setFirstName] = useState('')
-
     const [lastName, setLastName] = useState('')
-
     const [emailPo, setEmailPo] = useState('')
-
-
-    const PreapUsers = () => {
-
-
-        axios.patch('https://tyteda.ru/api/users/me/', {
-
-            email: emailPo,
-            first_name: firstName,
-            last_name: lastName,
-            phone: phoneTel,
-
-        },
-
-            {
-                headers: {
-                    'Content-Type': 'application/json',
-                    'authorization': `Token ${tokenTwo}`
-                }
-
-            }
-
-
-        )
-
-            .then(res => {
-                window.location.reload()
-                setDanniyTwo(true)
-                // setDanniy(false)
-
-            })
-
-    }
-
-    const tokenTwo = localStorage.getItem('token')
-
-    const { favorites } = useFavoritesContext();
-
-
     const [HeaderTovar, setHeaderTovar] = useState([])
-
     const [titleItem, setTitleItem] = useState('')
-
-
-    const PoiskItem = (event) => {
-
-        const inputValue = event.target.value;
-
-        setTitleItem(inputValue);
-
-        if (inputValue.length === 0) {
-            setShowInfo(false);
-
-        } else {
-            setShowInfo(true);
-        }
-
-        event.preventDefault()
-
-        axios.get(`https://tyteda.ru/api/goods/?title=${titleItem}`, {
-
-            // headers: {
-            //     'Content-Type': 'application/json',
-            //     authorization: `Token ${localStorage.getItem('token')}`,
-            // },
-
-        })
-
-            .then(res => {
-                setHeaderTovar(res.data.results)
-            })
-
-    }
-
-    const [showInfo, setShowInfo] = useState(false);
-
+    const [showInfo, setShowInfo] = useState(false)
     const [MyZakaz, setMyZakaz] = useState([])
-
     const [MyZakazCard, setMyZakazCard] = useState([])
-
+    const [isMobile, setIsMobile] = useState(window.innerWidth <= 930)
+    const [isMobilee, setIsMobilee] = useState(window.innerWidth <= 567)
+    const [isOpen, setIsOpen] = useState(false)
+    const [selectedOption, setSelectedOption] = useState(null)
+    const modalRef = useRef(null)
+    const [HeaderScroll, setHeaderScroll] = useState(false)
+  
+    const tokenTwo = localStorage.getItem('token')
+  
+    // Инициализация состояния авторизации при загрузке
     useEffect(() => {
-
-        if (tokenTwo) {
-            axios.get('https://tyteda.ru/api/goods/order_history/', {
-                headers: {
-                    'Content-Type': 'application/json',
-                    'Authorization': `Token ${tokenTwo}`
-                }
-            })
-
-                .then((res) => {
-
-                    setMyZakaz(res.data);
-
-
-                })
-                .catch((error) => {
-
-                    console.error("Ошибка при выполнении GET-запроса:", error);
-                });
-        } else {
-
-            console.log("Пользователь не авторизован");
+      const token = localStorage.getItem('token')
+      if (token) {
+        setIsActive(true)
+      }
+    }, [])
+  
+    const burgerActive = () => {
+      setHeader(!header)
+    }
+  
+    const burgerClose = () => {
+      setHeader(false)
+      setDanniyTwo(false)
+    }
+  
+    const adminkaActive = () => {
+      setAdminka(!adminka)
+    }
+  
+    const handleKarzinka = () => {
+      setkarzinka(prev => !prev)
+    }
+  
+    const handleLove = () => {
+      setLovaOn(!loveOn)
+    }
+  
+    const handleDanniy = () => {
+      setAdminka(false)
+      setDanniyTwo(true)
+    }
+  
+    const handleDanniyPath = () => {
+      setDanniyTwo(false)
+      setDanniy(true)
+    }
+  
+    const handleChanges = () => {
+      setChanges(true)
+    }
+  
+    const handleZakaz = () => {
+      setAdminka(false)
+      setZakaz(true)
+    }
+  
+    const [togglerPersonalInfo, setTogglerPersonalInfo] = useState(false)
+  
+    const handleDanniyExit = () => {
+      setDanniy(false)
+      setChanges(false)
+      setZakaz(false)
+      setAdminka(true)
+      setDanniyTwo(false)
+      setTogglerPersonalInfo(false)
+    }
+  
+    const changeBackground = () => {
+      if (window.scrollY >= 800) {
+        setHeaderScroll(true)
+      } else {
+        setHeaderScroll(false)
+      }
+    }
+  
+    useEffect(() => {
+      changeBackground()
+      window.addEventListener("scroll", changeBackground)
+    })
+  
+    const closeWindowsOnScroll = () => {
+      if (window.scrollY >= 800) {
+        setAdminka(false)
+        setkarzinka(false)
+        setDanniy(false)
+        setZakaz(false)
+        setLovaOn(false)
+        setDanniyTwo(false)
+      }
+    }
+  
+    useEffect(() => {
+      changeBackground()
+      window.addEventListener('scroll', changeBackground)
+      window.addEventListener('scroll', closeWindowsOnScroll)
+  
+      return () => {
+        window.removeEventListener('scroll', changeBackground)
+        window.removeEventListener('scroll', closeWindowsOnScroll)
+      }
+    }, [])
+  
+    let scrollWithOffset = (el) => {
+      const yCoordinate = el.getBoundingClientRect().top + window.pageYOffset
+      const yOffset = -150
+      window.scrollTo({ top: yCoordinate + yOffset, behavior: 'smooth' })
+    }
+  
+    const location = useLocation()
+  
+    const signOut = () => {
+      setIsActive(false)
+      setAdminka(false)
+      localStorage.removeItem('token')
+      localStorage.setItem('isAuthorized', 'false')
+      window.location.reload() // Добавлено для принудительного обновления
+    }
+  
+    useEffect(() => {
+      if (tokenTwo) {
+        axios.get('https://tyteda.ru/api/users/me/', {
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Token ${tokenTwo}`
+          }
+        })
+          .then((res) => {
+            setMeUser(res.data)
+          })
+          .catch((error) => {
+            console.error("Ошибка при выполнении GET-запроса:", error)
+          })
+      } else {
+        console.log("Пользователь не авторизован")
+      }
+    }, [tokenTwo]) // Добавлена зависимость от tokenTwo
+  
+    const PreapUsers = () => {
+      axios.patch('https://tyteda.ru/api/users/me/', {
+        email: emailPo,
+        first_name: firstName,
+        last_name: lastName,
+        phone: phoneTel,
+      }, {
+        headers: {
+          'Content-Type': 'application/json',
+          'authorization': `Token ${tokenTwo}`
         }
-    }, []);
-
-    const [isMobile, setIsMobile] = useState(window.innerWidth <= 930);
-
-    const [isMobilee, setIsMobilee] = useState(window.innerWidth <= 567);
-
+      })
+        .then(res => {
+          window.location.reload()
+          setDanniyTwo(true)
+        })
+    }
+  
+    const { favorites } = useFavoritesContext()
+  
+    const PoiskItem = (event) => {
+      const inputValue = event.target.value
+      setTitleItem(inputValue)
+  
+      if (inputValue.length === 0) {
+        setShowInfo(false)
+      } else {
+        setShowInfo(true)
+      }
+  
+      event.preventDefault()
+  
+      axios.get(`https://tyteda.ru/api/goods/?title=${titleItem}`)
+        .then(res => {
+          setHeaderTovar(res.data.results)
+        })
+    }
+  
     useEffect(() => {
-
-        const handleResize = () => {
-            setIsMobile(window.innerWidth <= 930);
-        };
-
-
-        window.addEventListener('resize', handleResize);
-
-
-        return () => {
-            window.removeEventListener('resize', handleResize);
-        };
-    }, []);
-
+      if (tokenTwo) {
+        axios.get('https://tyteda.ru/api/goods/order_history/', {
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Token ${tokenTwo}`
+          }
+        })
+          .then((res) => {
+            setMyZakaz(res.data)
+          })
+          .catch((error) => {
+            console.error("Ошибка при выполнении GET-запроса:", error)
+          })
+      } else {
+        console.log("Пользователь не авторизован")
+      }
+    }, [tokenTwo])
+  
+    useEffect(() => {
+      const handleResize = () => {
+        setIsMobile(window.innerWidth <= 930)
+      }
+      window.addEventListener('resize', handleResize)
+      return () => {
+        window.removeEventListener('resize', handleResize)
+      }
+    }, [])
+  
     const handleResize = () => {
-        setIsMobilee(window.innerWidth <= 567);
-    };
-
-    const [isOpen, setIsOpen] = useState(false);
-    const [selectedOption, setSelectedOption] = useState(null);
-    const modalRef = useRef(null);
-
+      setIsMobilee(window.innerWidth <= 567)
+    }
+  
     useEffect(() => {
-        setIsOpen(isOpen);
-        let timer;
-
-        if (isOpen) {
-            // Устанавливаем таймер на закрытие модального окна
-            timer = setTimeout(() => {
-                setIsOpen(false);
-            }, 4000); // Закрытие через 5 секунд бездействия
-        }
-
-        return () => {
-            clearTimeout(timer); // Очистка таймера при размонтировании или изменении состояния
-        };
-    }, [isOpen]);
-
+      setIsOpen(isOpen)
+      let timer
+  
+      if (isOpen) {
+        timer = setTimeout(() => {
+          setIsOpen(false)
+        }, 4000)
+      }
+  
+      return () => {
+        clearTimeout(timer)
+      }
+    }, [isOpen])
+  
     const handleClickOutside = (event) => {
-        if (modalRef.current && !modalRef.current.contains(event.target)) {
-            setIsOpen(false);
-        }
-    };
-
+      if (modalRef.current && !modalRef.current.contains(event.target)) {
+        setIsOpen(false)
+      }
+    }
+  
     useEffect(() => {
-        if (isOpen) {
-            document.addEventListener('mousedown', handleClickOutside);
-        } else {
-            document.removeEventListener('mousedown', handleClickOutside);
-        }
-
-        return () => {
-            document.removeEventListener('mousedown', handleClickOutside);
-        };
-    }, [isOpen]);
-
+      if (isOpen) {
+        document.addEventListener('mousedown', handleClickOutside)
+      } else {
+        document.removeEventListener('mousedown', handleClickOutside)
+      }
+  
+      return () => {
+        document.removeEventListener('mousedown', handleClickOutside)
+      }
+    }, [isOpen])
+  
     const options = [
-        // { label: 'Десерты', eng: 'dessert', action: () => handlehandler(options[0].label) } для себя,
-        { label: 'Десерты', eng: 'dessert', action: () => handlePoiskCard(options[0].eng) },
-        { label: 'Напитки', eng: 'drinks', action: () => handlePoiskCard(options[1].eng) },
-        { label: 'Хачапури ', eng: 'khachapuri', action: () => handlePoiskCard(options[2].eng) },
-        { label: 'Осетинские пироги ', eng: 'ossetian_pies', action: () => handlePoiskCard(options[3].eng) },
-        { label: 'Блюда на мангале ', eng: 'dishes_grill', action: () => handlePoiskCard(options[4].eng) },
-        { label: 'Роллы', eng: 'rolls', action: () => handlePoiskCard(options[5].eng) },
-        { label: 'Пивные закуски', eng: 'beer_snacks', action: () => handlePoiskCard(options[6].eng) },
-        { label: 'Хлеб', eng: 'bread', action: () => handlePoiskCard(options[7].eng) },
-        { label: 'Вок', eng: 'wok', action: () => handlePoiskCard(options[8].eng) },
-    ];
-
-    const navigate = useNavigate();
-
-    var scroll = Scroll.scroller;
-
+      { label: 'Десерты', eng: 'dessert', action: () => handlePoiskCard(options[0].eng) },
+      { label: 'Напитки', eng: 'drinks', action: () => handlePoiskCard(options[1].eng) },
+      { label: 'Хачапури ', eng: 'khachapuri', action: () => handlePoiskCard(options[2].eng) },
+      { label: 'Осетинские пироги ', eng: 'ossetian_pies', action: () => handlePoiskCard(options[3].eng) },
+      { label: 'Блюда на мангале ', eng: 'dishes_grill', action: () => handlePoiskCard(options[4].eng) },
+      { label: 'Роллы', eng: 'rolls', action: () => handlePoiskCard(options[5].eng) },
+      { label: 'Пивные закуски', eng: 'beer_snacks', action: () => handlePoiskCard(options[6].eng) },
+      { label: 'Хлеб', eng: 'bread', action: () => handlePoiskCard(options[7].eng) },
+      { label: 'Вок', eng: 'wok', action: () => handlePoiskCard(options[8].eng) },
+    ]
+  
+    const navigate = useNavigate()
+    var scroll = Scroll.scroller
+  
     const handleScroll = (searchValue) => {
-        if (location.pathname === '/') { // Проверяем, находимся ли на главной странице
-            // Выполняем прокрутку к меню
-            scroll.scrollTo('menu', {
-                duration: 600,
-                delay: 100,
-                smooth: true,
-                offset: -300,
-            });
-    
-            // Здесь можно вызвать handlePoiskCard для конкретного значения
-            handlePoiskCard(searchValue);
-        } else {
-            navigate('/'); // Переход на главную
-            setTimeout(() => {
-                // Выполняем прокрутку к меню после перехода
-                scroll.scrollTo('menu', {
-                    duration: 600,
-                    delay: 100,
-                    smooth: true,
-                    offset: -300,
-                });
-    
-                // Здесь можно вызвать handlePoiskCard для конкретного значения
-                handlePoiskCard(searchValue);
-            }, 300); // Задержка для завершения навигации
-        }
-    };
-
+      if (location.pathname === '/') {
+        scroll.scrollTo('menu', {
+          duration: 600,
+          delay: 100,
+          smooth: true,
+          offset: -300,
+        })
+        handlePoiskCard(searchValue)
+      } else {
+        navigate('/')
+        setTimeout(() => {
+          scroll.scrollTo('menu', {
+            duration: 600,
+            delay: 100,
+            smooth: true,
+            offset: -300,
+          })
+          handlePoiskCard(searchValue)
+        }, 300)
+      }
+    }
+  
     const toggleDropdown = () => {
-        setIsOpen(!isOpen);
-    };
-
-    // const handleSelectOption = (option) => {
-    //     setSelectedOption(option);
-    //     option.action(); // Выполнение выбранной функции
-    //     setIsOpen(false);
-    // };
+      setIsOpen(!isOpen)
+    }
+  
     const handleSelectOption = (option) => {
-        setSelectedOption(option); // Устанавливаем выбранную опцию
-        handleScroll(option.eng); // Вызываем функцию прокрутки с значением опции
-        setIsOpen(false); // Закрываем список опций
-    };
-
+      setSelectedOption(option)
+      handleScroll(option.eng)
+      setIsOpen(false)
+    }
+  
     const handleCall = () => {
-        window.location.href = 'tel:+79680915553';
-    };
-
-    const [deliveryAddress, setDeliveryAddress] = useState(null);
-
-
-
-
-
-    // 
-
+      window.location.href = 'tel:+79680915553'
+    }
+  
+    const [deliveryAddress, setDeliveryAddress] = useState(null)
+  
     const fetchDeliveryAddress = async () => {
-        try {
-
-            const response = await axios.get('https://tyteda.ru/api/users/me/', {
-                headers: {
-                    'Authorization': `Token ${tokenTwo}`
-                }
-            });
-            // Получение адреса доставки из сервера
-            const address = response.data.delivery_address;
-
-
-        } catch (error) {
-            console.error('Ошибка запроса', error);
-
-        }
-    };
-
+      try {
+        const response = await axios.get('https://tyteda.ru/api/users/me/', {
+          headers: {
+            'Authorization': `Token ${tokenTwo}`
+          },
+        })
+        const address = response.data.delivery_address
+      } catch (error) {
+        console.error('Ошибка запроса', error)
+      }
+    }
+  
     useEffect(() => {
-        fetchDeliveryAddress()
-    }, []);
+      fetchDeliveryAddress()
+    }, [])
 
     return (
 

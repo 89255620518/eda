@@ -95,20 +95,18 @@ function App() {
 		axios.get('https://tyteda.ru/api/goods/', {
 
 
+		}).then((res) => {
+
+			const nonComboItems = res.data.results.filter(item => !item.title.startsWith("Комбо"));
+
+			const comboItems = res.data.results.filter(item => item.title.startsWith("Комбо"));
+
+			const reversedComboItems = comboItems.reverse();
+
+			setComboCard(reversedComboItems);
+
+			setGoods(nonComboItems);
 		})
-
-			.then((res) => {
-
-				const nonComboItems = res.data.results.filter(item => !item.title.startsWith("Комбо"));
-
-				const comboItems = res.data.results.filter(item => item.title.startsWith("Комбо"));
-
-				const reversedComboItems = comboItems.reverse();
-
-				setComboCard(reversedComboItems);
-
-				setGoods(nonComboItems);
-			})
 
 	}, []);
 
