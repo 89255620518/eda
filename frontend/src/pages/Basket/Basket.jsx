@@ -111,6 +111,7 @@ export default function Basket({
       return false;
     }
 
+
     const requiredCities = ['Москва', 'Реутов', 'Балашиха', 'Люберцы']; // Добавьте нужные города
     const hasCity = requiredCities.some(city => address.toLowerCase().includes(city.toLowerCase()));
     
@@ -235,6 +236,7 @@ export default function Basket({
         }
       );
 
+
       const paymentResponse = await axios.post(
         'https://tyteda.ru/api/payment/',
         {
@@ -317,6 +319,40 @@ export default function Basket({
     setCurrentPage(nextPage);
   };
 
+  const updateCartItem = useCallback((id, newCount) => {
+    setkarzinkaTovar(prev => 
+      prev.map(item => 
+        item.id === id ? { ...item, count: newCount } : item
+      )
+    );
+    calculatePrices();
+  }, [calculatePrices]);
+
+  const fetchCartItems = useCallback(async () => {
+    try {
+      const token = localStorage.getItem('token');
+      if (!token) return;
+
+      const response = await axios.get('https://tyteda.ru/api/goods/shopping_cart/', {
+        headers: {
+          Authorization: `Token ${token}`,
+          'Content-Type': 'application/json',
+        }
+      });
+      
+      setkarzinkaTovar(response.data.map(item => ({
+        ...item.goods,
+        count: item.count
+      })));
+    } catch (error) {
+      console.error('Ошибка загрузки корзины', error);
+    }
+  }, [setkarzinkaTovar]);
+
+  useEffect(() => {
+    fetchCartItems();
+  }, [fetchCartItems]);
+
   const removeBasket = async (id) => {
     try {
       await axios.delete(`https://tyteda.ru/api/goods/${id}/shopping_cart/`, {
@@ -331,6 +367,7 @@ export default function Basket({
       setError('Не удалось удалить товар из корзины');
     }
   };
+
 
   return (
     <>
@@ -421,6 +458,7 @@ export default function Basket({
               </div>
             </div>
 
+
             <div className={b.basket__item}>
               <p className={b.basket__item__title}>Ваш заказ</p>
               <div className={b.basket__item__formTwo}>
@@ -436,6 +474,7 @@ export default function Basket({
                         removeBasket={removeBasket}
                         karzinkaTovar={karzinkaTovar}
                         setTotalCartPrice={setTotalCartPrice}
+                        updateCartItem={updateCartItem}
                         calculatePrices={calculatePrices}
                       />
                     ))

@@ -11,11 +11,64 @@ export default function BasketTovar({
   setkarzinkaTovar,
   karzinkaTovar,
   calculatePrices,
+  updateCartItem,
   ...info
 }) {
   const [count, setCount] = useState(info.count || 1);
-
   const tokenTwo = localStorage.getItem('token');
+  
+  useEffect(() => {
+    setCount(info.count || 1);
+  }, [info.count]);
+
+  // const handleCountChange = async (newCount) => {
+  //   try {
+  //     if (newCount >= 1) {
+  //       const updatedCartItem = {
+  //         goods: info.id,
+  //         user: 1,
+  //         count: newCount,
+  //       };
+
+  //       const response = await axios.patch(
+  //         `https://tyteda.ru/api/goods/${info.id}/shopping_cart/`,
+  //         updatedCartItem,
+  //         {
+  //           headers: {
+  //             'content-type': 'application/json',
+  //             authorization: `Token ${tokenTwo}`,
+  //           },
+  //         }
+  //       );
+
+  //       if (response.status === 200) {
+  //         setCount(newCount);
+
+  //         // Обновляем массив countInfo
+  //         const updatedCountInfo = countInfo.map((item) =>
+  //           item.goods.id === info.id ? { ...item, count: newCount } : item
+  //         );
+  //         setCountInfo(updatedCountInfo);
+
+  //         // Обновляем массив karzinkaTovar
+  //         const updatedKarzinkaTovar = karzinkaTovar.map((item) =>
+  //           item.id === info.id ? { ...item, count: newCount } : item
+  //         );
+  //         setkarzinkaTovar(updatedKarzinkaTovar);
+
+  //         calculatePrices();
+  //       }
+  //     }
+  //   } catch (error) {
+
+  //     if (error.response && error.response.status === 401) {
+  //       // Ничего не делать или выполнить альтернативные действия
+
+  //     } else {
+  //       // Обработка других ошибок
+  //     }
+  //   }
+  // };
 
   const handleCountChange = async (newCount) => {
     try {
@@ -39,32 +92,18 @@ export default function BasketTovar({
 
         if (response.status === 200) {
           setCount(newCount);
-
-          // Обновляем массив countInfo
-          const updatedCountInfo = countInfo.map((item) =>
-            item.goods.id === info.id ? { ...item, count: newCount } : item
-          );
-          setCountInfo(updatedCountInfo);
-
-          // Обновляем массив karzinkaTovar
-          const updatedKarzinkaTovar = karzinkaTovar.map((item) =>
-            item.id === info.id ? { ...item, count: newCount } : item
-          );
-          setkarzinkaTovar(updatedKarzinkaTovar);
-
-          calculatePrices();
+          updateCartItem(info.id, newCount);
         }
       }
     } catch (error) {
-
       if (error.response && error.response.status === 401) {
-        // Ничего не делать или выполнить альтернативные действия
-
+        // Ничего не делать
       } else {
-        // Обработка других ошибок
+        console.error('Error updating cart item:', error);
       }
     }
   };
+
 
   return (
     <div className={b.map__item}>
