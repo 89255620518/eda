@@ -1,7 +1,6 @@
 import styless from './basketButton.module.css';
 import React, { useState, useEffect } from "react";
 import axios from "axios";
-import "../../assets/general-styles/styles.css";
 
 
 
