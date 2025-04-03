@@ -7,7 +7,7 @@ import axios from "axios";
 
 const BasketButton = ({ elem, basketItems = [], setBasketItems }) => {
     const token = localStorage.getItem("token");
-    const currentItem = basketItems.find(item => item.goods.id === elem.id);
+    const currentItem = basketItems.find(item => item.id === elem.id);
     const currentCount = currentItem ? currentItem.count : 0;
 
     useEffect(() => {
@@ -71,7 +71,7 @@ const BasketButton = ({ elem, basketItems = [], setBasketItems }) => {
         if (currentCount > 1) {
             // Уменьшаем количество товара в состоянии корзины
             setBasketItems(prev => prev.map(item =>
-                item.goods.id === elem.id ? { ...item, count: item.count - 1 } : item
+                item.id === elem.id ? { ...item, count: item.count - 1 } : item
             ));
 
             // Обновляем базу данных, чтобы отразить уменьшение
@@ -90,7 +90,7 @@ const BasketButton = ({ elem, basketItems = [], setBasketItems }) => {
             }
         } else {
             // Удаляем товар из состояния корзины и базы данных
-            setBasketItems(prev => prev.filter(item => item.goods.id !== elem.id));
+            setBasketItems(prev => prev.filter(item => item.id !== elem.id));
 
             // Отправляем DELETE-запрос для удаления товара из базы данных
             try {
@@ -110,7 +110,7 @@ const BasketButton = ({ elem, basketItems = [], setBasketItems }) => {
 
     const increaseItemCount = async () => {
         setBasketItems(prev => prev.map(item =>
-            item.goods.id === elem.id ? { ...item, count: item.count + 1 } : item
+            item.id === elem.id ? { ...item, count: item.count + 1 } : item
         ));
     };
 
