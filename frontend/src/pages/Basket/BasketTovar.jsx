@@ -6,14 +6,10 @@ import { useEffect, useState } from 'react';
 import BasketButton from './basketButton/basketButton';
 
 export default function BasketTovar({
-  setCountInfo,
-  countInfo,
   removeBasket,
   setkarzinkaTovar,
   karzinkaTovar,
-  calculatePrices,
-  updateCartItem,
-  ...info
+  info
 }) {
   const [count, setCount] = useState(info.count || 1);
   const tokenTwo = localStorage.getItem('token');

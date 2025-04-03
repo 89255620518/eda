@@ -466,10 +466,10 @@ export default function Basket({
                   {karzinkaTovar.length === 0 ? (
                     <p className={b.basket__item__map__text}>Пока что нет выбранных товаров.</p>
                   ) : (
-                    karzinkaTovar.map((info, index) => (
+                    karzinkaTovar.map((info) => (
                       <BasketTovar
                         key={info.id}
-                        {...info}
+                        info={info}
                         setkarzinkaTovar={setkarzinkaTovar}
                         removeBasket={removeBasket}
                         karzinkaTovar={karzinkaTovar}
