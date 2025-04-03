@@ -45,6 +45,15 @@ const deliveryZone = {
 
 const ITEMS_PER_PAGE = 8;
 
+const saveCartToLocalStorage = (cart) => {
+  localStorage.setItem('cart', JSON.stringify(cart));
+};
+
+const loadCartFromLocalStorage = () => {
+  const cart = localStorage.getItem('cart');
+  return cart ? JSON.parse(cart) : [];
+};
+
 async function geocodeAddress(address, apiKey) {
   try {
     const response = await axios.get(
@@ -74,8 +83,6 @@ function isPointInDeliveryZone(point, deliveryZone) {
 }
 
 export default function Basket({
-  isAddedToCart,
-  setIsAddedToCart,
   karzinkaTovar,
   setkarzinkaTovar,
   addBasket,
@@ -305,6 +312,8 @@ export default function Basket({
     fetchDeliveryAddress();
   }, [fetchDeliveryAddress]);
 
+  
+
   useEffect(() => {
     setCurrentGoods(Goods.slice(0, ITEMS_PER_PAGE));
   }, [Goods]);
@@ -320,32 +329,64 @@ export default function Basket({
   };
 
   const updateCartItem = useCallback((id, newCount) => {
-    setkarzinkaTovar(prev => 
-      prev.map(item => 
+    setkarzinkaTovar(prev => {
+      const newCart = prev.map(item => 
         item.id === id ? { ...item, count: newCount } : item
-      )
-    );
+      );
+      saveCartToLocalStorage(newCart);
+      return newCart;
+    });
     calculatePrices();
   }, [calculatePrices]);
 
+  // const fetchCartItems = useCallback(async () => {
+  //   try {
+  //     const token = localStorage.getItem('token');
+  //     if (!token) return;
+
+  //     const response = await axios.get('https://tyteda.ru/api/goods/shopping_cart/', {
+  //       headers: {
+  //         Authorization: `Token ${token}`,
+  //         'Content-Type': 'application/json',
+  //       }
+  //     });
+      
+  //     setkarzinkaTovar(response.data.map(item => ({
+  //       ...item.goods,
+  //       count: item.count
+  //     })));
+  //   } catch (error) {
+  //     console.error('Ошибка загрузки корзины', error);
+  //   }
+  // }, [setkarzinkaTovar]);
   const fetchCartItems = useCallback(async () => {
     try {
       const token = localStorage.getItem('token');
-      if (!token) return;
-
-      const response = await axios.get('https://tyteda.ru/api/goods/shopping_cart/', {
-        headers: {
-          Authorization: `Token ${token}`,
-          'Content-Type': 'application/json',
-        }
-      });
+      let cartItems = [];
       
-      setkarzinkaTovar(response.data.map(item => ({
-        ...item.goods,
-        count: item.count
-      })));
+      if (token) {
+        // Если пользователь авторизован, загружаем корзину с сервера
+        const response = await axios.get('https://tyteda.ru/api/goods/shopping_cart/', {
+          headers: {
+            Authorization: `Token ${token}`,
+            'Content-Type': 'application/json',
+          }
+        });
+        
+        cartItems = response.data.map(item => ({
+          ...item.goods,
+          count: item.count
+        }));
+      } else {
+        // Если пользователь не авторизован, загружаем из localStorage
+        cartItems = loadCartFromLocalStorage();
+      }
+      
+      setkarzinkaTovar(cartItems);
     } catch (error) {
       console.error('Ошибка загрузки корзины', error);
+      // В случае ошибки загружаем из localStorage
+      setkarzinkaTovar(loadCartFromLocalStorage());
     }
   }, [setkarzinkaTovar]);
 
@@ -361,13 +402,29 @@ export default function Basket({
           authorization: `Token ${localStorage.getItem('token')}`,
         },
       });
-      setkarzinkaTovar(prev => prev.filter(item => item.id !== id));
+      // setkarzinkaTovar(prev => prev.filter(item => item.id !== id));
+      setkarzinkaTovar(prev => {
+        const newCart = prev.filter(item => item.id !== id);
+        saveCartToLocalStorage(newCart);
+        return newCart;
+      });
       calculatePrices();
     } catch (err) {
       setError('Не удалось удалить товар из корзины');
     }
   };
 
+  useEffect(() => {
+    // Загружаем корзину при первом рендере
+    fetchCartItems();
+    fetchDeliveryAddress();
+    
+    // Также можно сразу загрузить из localStorage, пока идет запрос к серверу
+    const localCart = loadCartFromLocalStorage();
+    if (localCart.length > 0) {
+      setkarzinkaTovar(localCart);
+    }
+  }, [fetchCartItems, fetchDeliveryAddress, setkarzinkaTovar]);
 
   return (
     <>

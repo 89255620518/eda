@@ -120,13 +120,11 @@ const BasketButton = ({ elem, basketItems = [], setBasketItems }) => {
 
     return (
         <form className={styless.formBtn} onSubmit={handleSubmit}>
-            currentCount ? (
             <div className={styless.countBtn} >
                 <button type="button" className={styless.countDecrease} onClick={() => decreaseItemCount()}>-</button>
                 <span className={styless.countBasket}>{currentCount}</span>
                 <button type="button" className={styless.countIncrease} onClick={() => increaseItemCount()}>+</button>
             </div >
-            )
         </form>
     )
 }
