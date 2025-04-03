@@ -2,9 +2,6 @@ import styless from './basketButton.module.css';
 import React, { useState, useEffect } from "react";
 import axios from "axios";
 
-
-
-
 const BasketButton = ({ elem, basketItems = [], setBasketItems }) => {
     const token = localStorage.getItem("token");
     const currentItem = basketItems.find(item => item.id === elem.id);
@@ -31,41 +28,6 @@ const BasketButton = ({ elem, basketItems = [], setBasketItems }) => {
 
         updateCartOnServer();
     }, [currentCount, elem.id, token]);
-
-    // const addToCart = async () => {
-    //     if (!isTokenValid) {
-    //         alert("Пожалуйста зарегистрируйтесь!!");
-    //         return; // Прерываем выполнение функции
-    //     }
-    //     const isInBasket = basketItems.some(item => item.goods.id === elem.id);
-    //     try {
-    //         await axios.post(
-    //             `https://tyteda.ru/api/goods/${info.id}/shopping_cart/`,
-    //             { count: isInBasket ? currentCount + 1 : 1 },
-    //             {
-    //                 headers: {
-    //                     authorization: `Token ${token}`,
-    //                 },
-    //             }
-    //         );
-    //         setBasketItems(prev => {
-    //             const existingItem = prev.find(item => item.goods.id === elem.id);
-
-    //             if (existingItem) {
-    //                 // Если товар уже есть в корзине, увеличиваем его количество
-    //                 return prev.map(item =>
-    //                     item.goods.id === elem.id ? { ...item, count: item.count + 1 } : item
-    //                 );
-    //             } else {
-    //                 // Если товара нет в корзине, добавляем его с количеством 1
-    //                 return [...prev, { goods: { ...elem, ...elem.all }, count: 1 }];
-    //             }
-    //         });
-    //         // setAdd(true)
-    //     } catch (err) {
-    //         console.log(err);
-    //     }
-    // };
 
     const decreaseItemCount = async () => {
         if (currentCount > 1) {
