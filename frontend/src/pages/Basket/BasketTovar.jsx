@@ -3,6 +3,7 @@ import h from '../../components/Header/Header.module.scss';
 import X from '../../components/Header/img/del.svg';
 import axios from 'axios';
 import { useEffect, useState } from 'react';
+import BasketButton from './basketButton/basketButton';
 
 export default function BasketTovar({
   setCountInfo,
@@ -20,6 +21,55 @@ export default function BasketTovar({
   useEffect(() => {
     setCount(info.count || 1);
   }, [info.count]);
+
+  // // const handleCountChange = async (newCount) => {
+  // //   try {
+  // //     if (newCount >= 1) {
+  // //       const updatedCartItem = {
+  // //         goods: info.id,
+  // //         user: 1,
+  // //         count: newCount,
+  // //       };
+
+  // //       const response = await axios.patch(
+  // //         `https://tyteda.ru/api/goods/${info.id}/shopping_cart/`,
+  // //         updatedCartItem,
+  // //         {
+  // //           headers: {
+  // //             'content-type': 'application/json',
+  // //             authorization: `Token ${tokenTwo}`,
+  // //           },
+  // //         }
+  // //       );
+
+  // //       if (response.status === 200) {
+  // //         setCount(newCount);
+
+  // //         // Обновляем массив countInfo
+  // //         const updatedCountInfo = countInfo.map((item) =>
+  // //           item.goods.id === info.id ? { ...item, count: newCount } : item
+  // //         );
+  // //         setCountInfo(updatedCountInfo);
+
+  // //         // Обновляем массив karzinkaTovar
+  // //         const updatedKarzinkaTovar = karzinkaTovar.map((item) =>
+  // //           item.id === info.id ? { ...item, count: newCount } : item
+  // //         );
+  // //         setkarzinkaTovar(updatedKarzinkaTovar);
+
+  // //         calculatePrices();
+  // //       }
+  // //     }
+  // //   } catch (error) {
+
+  // //     if (error.response && error.response.status === 401) {
+  // //       // Ничего не делать или выполнить альтернативные действия
+
+  // //     } else {
+  // //       // Обработка других ошибок
+  // //     }
+  // //   }
+  // // };
 
   // const handleCountChange = async (newCount) => {
   //   try {
@@ -43,66 +93,17 @@ export default function BasketTovar({
 
   //       if (response.status === 200) {
   //         setCount(newCount);
-
-  //         // Обновляем массив countInfo
-  //         const updatedCountInfo = countInfo.map((item) =>
-  //           item.goods.id === info.id ? { ...item, count: newCount } : item
-  //         );
-  //         setCountInfo(updatedCountInfo);
-
-  //         // Обновляем массив karzinkaTovar
-  //         const updatedKarzinkaTovar = karzinkaTovar.map((item) =>
-  //           item.id === info.id ? { ...item, count: newCount } : item
-  //         );
-  //         setkarzinkaTovar(updatedKarzinkaTovar);
-
-  //         calculatePrices();
+  //         updateCartItem(info.id, newCount);
   //       }
   //     }
   //   } catch (error) {
-
   //     if (error.response && error.response.status === 401) {
-  //       // Ничего не делать или выполнить альтернативные действия
-
+  //       // Ничего не делать
   //     } else {
-  //       // Обработка других ошибок
+  //       console.error('Error updating cart item:', error);
   //     }
   //   }
   // };
-
-  const handleCountChange = async (newCount) => {
-    try {
-      if (newCount >= 1) {
-        const updatedCartItem = {
-          goods: info.id,
-          user: 1,
-          count: newCount,
-        };
-
-        const response = await axios.patch(
-          `https://tyteda.ru/api/goods/${info.id}/shopping_cart/`,
-          updatedCartItem,
-          {
-            headers: {
-              'content-type': 'application/json',
-              authorization: `Token ${tokenTwo}`,
-            },
-          }
-        );
-
-        if (response.status === 200) {
-          setCount(newCount);
-          updateCartItem(info.id, newCount);
-        }
-      }
-    } catch (error) {
-      if (error.response && error.response.status === 401) {
-        // Ничего не делать
-      } else {
-        console.error('Error updating cart item:', error);
-      }
-    }
-  };
 
 
   return (
@@ -121,13 +122,18 @@ export default function BasketTovar({
       </div>
 
       <div className={h.nav__kar__item__fun}>
-        <div className={h.nav__kar__item__fun__add} onClick={() => handleCountChange(count - 1)}>
+        {/* <div className={h.nav__kar__item__fun__add} onClick={() => handleCountChange(count - 1)}>
           -
         </div>
         <h3>{count}</h3>
         <div className={h.nav__kar__item__fun__add} onClick={() => handleCountChange(count + 1)}>
           +
-        </div>
+        </div> */}
+        <BasketButton
+          elem={info}
+          basketItems={karzinkaTovar}
+          setBasketItems={setkarzinkaTovar}
+        />
         <img
           src={X}
           className={h.nav__danniy__header__exit}
