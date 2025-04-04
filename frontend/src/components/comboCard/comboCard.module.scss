@@ -29,7 +29,8 @@
 
     &__img {
 
-        max-width: 287px;
+        width: 400px;
+        height: 300px;
         padding: 5px 0px;
 
         @media screen and (max-width: 500px) {

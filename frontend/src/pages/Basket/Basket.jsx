@@ -408,6 +408,9 @@ export default function Basket({
     }
   }, [fetchCartItems, fetchDeliveryAddress, setkarzinkaTovar]);
 
+  const currentHour = new Date().getHours();
+  const isNonWorkingHours = currentHour >= 23 || currentHour < 11;
+
   return (
     <>
       <section className={b.section__basket}>
@@ -606,12 +609,23 @@ export default function Basket({
                   <p className={b.basket__item__footer__price}>
                     {totalCartPrice} руб.
                   </p>
-                  <button 
+                  {/* <button 
                     className={b.basket__item__footer__button} 
                     type="submit"
                     disabled={isLoading || karzinkaTovar.length === 0}
                   >
                     {isLoading ? 'Обработка...' : 'Заказать'}
+                  </button> */}
+                  <button 
+                    className={b.basket__item__footer__button} 
+                    type="submit"
+                    disabled={isLoading || karzinkaTovar.length === 0 || isNonWorkingHours}
+                  >
+                    {isLoading ? 'Обработка...' : 
+                      isNonWorkingHours 
+                        ? 'Заказ можно сделать с 11:00 до 23:00' 
+                        : 'Заказать'
+                    }
                   </button>
                 </div>
               </div>
