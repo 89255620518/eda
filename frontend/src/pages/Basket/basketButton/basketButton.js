@@ -26,6 +26,8 @@ const BasketButton = ({ elem, basketItems = [], setBasketItems }) => {
             }
         };
 
+
+
         updateCartOnServer();
     }, [currentCount, elem.id, token]);
 
@@ -74,6 +76,20 @@ const BasketButton = ({ elem, basketItems = [], setBasketItems }) => {
         setBasketItems(prev => prev.map(item =>
             item.id === elem.id ? { ...item, count: item.count + 1 } : item
         ));
+
+        try {
+            await axios.patch(
+                `https://tyteda.ru/api/goods/${elem.id}/shopping_cart/`,
+                { count: +1 },
+                {
+                    headers: {
+                        authorization: `Token ${token}`,
+                    },
+                }
+            );
+        } catch (err) {
+            console.log(err);
+        }
     };
 
     const handleSubmit = (event) => {
