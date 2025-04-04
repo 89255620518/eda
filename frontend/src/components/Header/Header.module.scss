@@ -445,6 +445,7 @@
 
         &_box {
             width: 45px;
+            position: relative;
             height: 38px;
             border-radius: 10px;
             background-color: #ffea2d00;
@@ -453,19 +454,35 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            transition: background 0.5s ease;
+            transition: 0.5s ease;
 
             &:hover {
                 background: #ffc043;
             }
 
+            &_countKorzinas {
+                color: red !important;
+                position: absolute !important;
+                right: -20px !important;
+                font-size: 16px !important;
+                top: -17px !important;
+                border: 1px solid !important;
+                padding: 1px 7px !important;
+                border-radius: 50% !important;
+                background: antiquewhite !important;
+            }
+
+            &_imgs {
+                width: 35px;
+            }
+
             &__active {
                 width: 45px;
                 height: 38px;
+                position: relative;
                 border-radius: 10px;
                 background: #ffc043;
                 cursor: pointer;
-
                 display: flex;
                 align-items: center;
                 justify-content: center;

@@ -32,7 +32,7 @@ import './Select.moduls.scss'; //
 import * as Scroll from 'react-scroll';
 
 
-export default function Header({ isActive, setIsActive, token, handlePoiskCard, address, setAddress }) {
+export default function Header({karzinkaTovar, isActive, setIsActive, token, handlePoiskCard, address, setAddress }) {
     const [header, setHeader] = useState(false)
     const [adminka, setAdminka] = useState(false)
     const [karzinka, setkarzinka] = useState(false)
@@ -57,6 +57,7 @@ export default function Header({ isActive, setIsActive, token, handlePoiskCard, 
     const [selectedOption, setSelectedOption] = useState(null)
     const modalRef = useRef(null)
     const [HeaderScroll, setHeaderScroll] = useState(false)
+    const [countKorzina, setCountKorzina] = useState(1)
   
     const tokenTwo = localStorage.getItem('token')
   
@@ -400,11 +401,7 @@ export default function Header({ isActive, setIsActive, token, handlePoiskCard, 
 
                                 <form className={h.nav__form} onChange={PoiskItem}>
 
-
-
                                     <div className={h.address__form}>
-
-
 
                                         <img src={poisk} alt="svg" className={h.nav__form_svg} />
                                         <input
@@ -437,13 +434,8 @@ export default function Header({ isActive, setIsActive, token, handlePoiskCard, 
                                                     })
 
                                                 )}
-
                                             </div>
-
-
-
                                         </div>
-
                                     )}
 
                                 </form>
@@ -478,16 +470,12 @@ export default function Header({ isActive, setIsActive, token, handlePoiskCard, 
                                         <>
 
                                             <div className={h.nav__admin}>
-
                                                 <Link to={'/register'} className={h.nav__admin__login}> Регистрация </Link>
-
                                             </div>
 
                                             <div onClick={burgerActive} className={header ? [h.burger, h.burger_active_burger].join(' ') : [h.burger]}>
                                                 <span></span>
                                             </div>
-
-
                                         </>
 
                                         :
@@ -498,15 +486,15 @@ export default function Header({ isActive, setIsActive, token, handlePoiskCard, 
                                                 <img src={love} alt="svg" />
                                             </Link>
 
-
-
                                             <Link to={'/basket'}
-                                                onClick={handleKarzinka}
-                                                className={!karzinka ? h.nav__admin_box : h.nav__admin_box__active}
-
-                                            >
-                                                <img src={karzina} alt="svg" />
-                                            </Link>
+                                                    onClick={handleKarzinka}
+                                                    className={!karzinka ? h.nav__admin_box : h.nav__admin_box__active}
+                                                >
+                                                    <img className={h.nav__admin_box_imgs} src={karzina} alt="svg" />
+                                                    {karzinkaTovar.length > 0 && (
+                                                      <p className={h.nav__admin_box_countKorzinas}>{karzinkaTovar.length}</p>
+                                                    )}
+                                                </Link>
 
                                             <div onClick={adminkaActive}
                                                 className={!adminka ? h.nav__admin_box : h.nav__admin_box__active}

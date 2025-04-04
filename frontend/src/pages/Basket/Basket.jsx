@@ -409,6 +409,7 @@ export default function Basket({
   }, [fetchCartItems, fetchDeliveryAddress, setkarzinkaTovar]);
 
   const currentHour = new Date().getHours();
+  console.log(currentHour, 'time')
   const isNonWorkingHours = currentHour >= 23 || currentHour < 11;
 
   return (
@@ -623,7 +624,7 @@ export default function Basket({
                   >
                     {isLoading ? 'Обработка...' : 
                       isNonWorkingHours 
-                        ? 'Заказ можно сделать с 11:00 до 23:00' 
+                        ? 'Заказ можно сделать с 11:00 до 22:00' 
                         : 'Заказать'
                     }
                   </button>

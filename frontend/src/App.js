@@ -203,7 +203,7 @@ function App() {
 						<YandexMetrika />
 						<ScrollToTop />
 
-						<Header token={token} isActive={isActive} setIsActive={setIsActive} handlePoiskCard={handlePoiskCard} address={address} setAddress={setAddress}
+						<Header karzinkaTovar={karzinkaTovar} token={token} isActive={isActive} setIsActive={setIsActive} handlePoiskCard={handlePoiskCard} address={address} setAddress={setAddress}
 						/>
 
 						<Routes>
