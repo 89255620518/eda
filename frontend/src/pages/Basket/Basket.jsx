@@ -102,6 +102,7 @@ export default function Basket({
   const [delTimeSum, setDelTimeSum] = useState('');
   const [oplata, setOplata] = useState('Оплата онлайн');
   const [addressError, setAddressError] = useState('');
+  const [cityError, setCityError] = useState(true);
   const [error, setError] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [goodDisc, setGoodsDisc] = useState('');
@@ -111,23 +112,22 @@ export default function Basket({
   const [finalPrice, setFinalPrice] = useState(0);
   const [currentPage, setCurrentPage] = useState(1);
   const [currentGoods, setCurrentGoods] = useState([]);
+  const [city, setCity] = useState('');
+  const [street, setStreet] = useState('');
+  const [house, setHouse] = useState('');
+  const [entrance, setEntrance] = useState('');
+  const [apartment, setApartment] = useState('');
+  const [comment, setComment] = useState("");
+  const [isCheckingAddress, setIsCheckingAddress] = useState(false)
 
   const checkAddressInZone = useCallback(async (address) => {
     if (!address || address.length < 5) {
       setAddressError('Пожалуйста, укажите более точный адрес');
       return false;
     }
-
-
-    const requiredCities = ['Москва', 'Реутов', 'Балашиха', 'Люберцы']; // Добавьте нужные города
-    const hasCity = requiredCities.some(city => address.toLowerCase().includes(city.toLowerCase()));
-    
-    if (!hasCity) {
-      setAddressError('Пожалуйста, укажите город в адресе (Москва, Реутов и др.)');
-      return false;
-    }
   
     try {
+      setIsCheckingAddress(true);
       const coords = await geocodeAddress(address, API_KEY);
       const isInZone = isPointInDeliveryZone(coords, deliveryZone);
       
@@ -139,7 +139,11 @@ export default function Basket({
          return true;
         }
       } catch (error) {
+        console.error('Ошибка проверки адреса:', error);
         setAddressError('Не удалось проверить адрес. Пожалуйста, укажите более точный адрес.');
+        return false;
+      } finally {
+        setIsCheckingAddress(false)
       }
   }, []);
 
@@ -148,16 +152,15 @@ export default function Basket({
     [checkAddressInZone]
   );
 
-  const handleAddressChange = async (event) => {
-    const newAddress = event.target.value;
+  useEffect(() => {
+    const newAddress = `${city}, ${street}, д. ${house}${entrance ? ', подъезд ' + entrance : ''}${apartment ? ', кв. ' + apartment : ''}`;
     setAddress(newAddress);
     
-    if (newAddress.length > 5) {
-      await debouncedCheckAddress(newAddress);
-    } else {
-      setAddressError('');
+    // Проверяем зону доставки только если все основные компоненты адреса заполнены
+    if (city && street && house) {
+      debouncedCheckAddress(newAddress);
     }
-  };
+  }, [city, street, house, entrance, apartment, setAddress, debouncedCheckAddress]);
 
   const calculatePrices = useCallback(() => {
     const goodsPrice = karzinkaTovar.reduce((total, item) => total + item.price * item.count, 0);
@@ -181,8 +184,7 @@ export default function Basket({
     let totalPrice = priceGoods.reduce((prev, curr) => prev + curr, 0)
     setFinalPrice(totalPrice)
   }, [karzinkaTovar]);
-
-  console.log(karzinkaTovar, 'korzinka')
+  
   const handleTimeChange = (event) => {
     const selectedTime = event.target.value;
     setDelTimeSum(selectedTime);
@@ -190,7 +192,7 @@ export default function Basket({
     const [hours, minutes] = selectedTime.split(":").map(Number);
     const totalMinutes = hours * 60 + minutes;
   
-    if (totalMinutes >= 22 * 60 || totalMinutes < 11 * 60) {
+    if (totalMinutes > 23 * 60 || totalMinutes < 12 * 60) {
       setError("Заведение не работает в это время.");
     } else {
       setError("");
@@ -211,7 +213,7 @@ export default function Basket({
       // Используем логику проверки времени из handleTimeChange
       const [hours, minutes] = delTimeSum.split(":").map(Number);
       const totalMinutes = hours * 60 + minutes;
-      if (totalMinutes >= 22 * 60 || totalMinutes < 11 * 60) {
+      if (totalMinutes >= 23 * 60 || totalMinutes < 12 * 60) {
         setError("Заведение не работает в это время.");
         return;
       }
@@ -223,8 +225,7 @@ export default function Basket({
 
       const deliveryTime = `${delTime} ${delTimeSum}`;
 
-      
-      const response = await axios.post(
+      await axios.post(
         'https://tyteda.ru/api/send-order/',
         {
           decription: goodDisc.join(', '),
@@ -232,6 +233,7 @@ export default function Basket({
           count_goods: countGood, // Теперь здесь точно актуальные данные
           price_goods: priceGood,
           address: address,
+          comments: comment,
           delivery_time: deliveryTime,
           final_price: finalPrice,
         },
@@ -339,26 +341,6 @@ export default function Basket({
     calculatePrices();
   }, [calculatePrices]);
 
-  // const fetchCartItems = useCallback(async () => {
-  //   try {
-  //     const token = localStorage.getItem('token');
-  //     if (!token) return;
-
-  //     const response = await axios.get('https://tyteda.ru/api/goods/shopping_cart/', {
-  //       headers: {
-  //         Authorization: `Token ${token}`,
-  //         'Content-Type': 'application/json',
-  //       }
-  //     });
-      
-  //     setkarzinkaTovar(response.data.map(item => ({
-  //       ...item.goods,
-  //       count: item.count
-  //     })));
-  //   } catch (error) {
-  //     console.error('Ошибка загрузки корзины', error);
-  //   }
-  // }, [setkarzinkaTovar]);
   const fetchCartItems = useCallback(async () => {
     try {
       const token = localStorage.getItem('token');
@@ -459,18 +441,74 @@ export default function Basket({
                 </label>
 
                 <label className={b.basket__item__form__label}>
-                  <p className={b.basket__item__form__label__text}>Адрес</p>
-                  <input 
-                    type="text" 
-                    placeholder="Реутовских Ополченцев д 14, кв. 551" 
-                    className={`${b.basket__item__form__label__inp} ${addressError ? b.error : ''}`}
-                    value={address}
-                    onChange={handleAddressChange}
-                    required
+                  <p className={b.basket__item__form__label__text}>Город</p>
+                  <input
+                    type="text"
+                    placeholder="Москва"
+                    className={b.basket__item__form__label__inp}
+                    value={city}
+                    onChange={(event) => setCity(event.target.value)}
                   />
-                  {addressError && (
-                      <p className={b.errorText}>{addressError}</p>
-                  )}
+                </label>
+
+                <label className={b.basket__item__form__label}>
+                  <p className={b.basket__item__form__label__text}>Улица</p>
+                  <input
+                    type="text"
+                    placeholder="Ленина"
+                    className={b.basket__item__form__label__inp}
+                    value={street}
+                    onChange={(event) => setStreet(event.target.value)}
+                  />
+                </label>
+
+                <label className={b.basket__item__form__label}>
+                  <p className={b.basket__item__form__label__text}>Дом</p>
+                  <input
+                    type="text"
+                    placeholder="14"
+                    className={b.basket__item__form__label__inp}
+                    value={house}
+                    onChange={(event) => setHouse(event.target.value)}
+                  />
+                </label>
+
+                <label className={b.basket__item__form__label}>
+                  <p className={b.basket__item__form__label__text}>Подъезд</p>
+                  <input
+                    type="text"
+                    placeholder="1"
+                    className={b.basket__item__form__label__inp}
+                    value={entrance}
+                    onChange={(event) => setEntrance(event.target.value)}
+                  />
+                </label>
+
+                <label className={b.basket__item__form__label}>
+                  <p className={b.basket__item__form__label__text}>Квартира</p>
+                  <input
+                    type="text"
+                    placeholder="55"
+                    className={b.basket__item__form__label__inp}
+                    value={apartment}
+                    onChange={(event) => setApartment(event.target.value)}
+                  />
+                </label>
+
+                <div className={b.addressStatus}>
+                  {isCheckingAddress && <p>Проверяем адрес...</p>}
+                  {addressError && <p className={b.errorText}>{addressError}</p>}
+                </div>
+
+                <label className={b.basket__item__form__label}>
+                  <p className={b.basket__item__form__label__text}>Комментарий</p>
+                  <input
+                    type="text"
+                    placeholder="Ваш комментарий"
+                    className={b.basket__item__form__label__inp}
+                    value={comment}
+                    onChange={(event) => setComment(event.target.value)} // Update the comment state
+                  />
                 </label>
 
                 <label className={b.basket__item__form__label}>

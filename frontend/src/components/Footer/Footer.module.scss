@@ -231,7 +231,7 @@
                     &_text {
                         font-style: normal;
                         font-weight: 400;
-                        font-size: 13px;
+                        font-size: 18px;
                         line-height: 140%;
                         text-align: center;
                         color: #ffffff;
@@ -312,6 +312,14 @@
 
                     a {
                         text-align: center;
+                    }
+
+                    &_imgW {
+                        width: 150px !important;
+
+                        @media screen and (max-width: 550px) {
+                            width: 120px !important;
+                        }
                     }
 
                     & img {

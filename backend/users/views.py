@@ -55,6 +55,7 @@ def send_email(request):
     now = datetime.now()
     date = now.strftime("%d %B %Y, %A %H:%M")
     address = request.data.get('address', '')
+    comments = request.data.get('comments', '')
     delivery_time = request.data.get('delivery_time', '')
     goods_ids = request.data.get('goods_id', [])
     count_goods = request.data.get('count_goods', [])
@@ -70,7 +71,8 @@ def send_email(request):
     message = (f"ЗАКАЗ ОТ {last_name} {first_name}\n\n"
                f"НОМЕР ТЕЛЕФОНА: {phone}\nПОЧТА: {email_user}\n\nЗАКАЗ:\n"
                f"ДАТА ЗАКАЗА: {date}\nАДРЕС ДОСТАВКИ:{address}\n"
-               f"ДАТА ДОСТАВКИ: {delivery_time}\n\n")
+               f"ДАТА ДОСТАВКИ: {delivery_time}\n"
+               f"КОММЕНТАРИИ: {comments}\n")
 
     for i, goods in enumerate(goods_list):
         message += (f"ТОВАР {i + 1}:\n"

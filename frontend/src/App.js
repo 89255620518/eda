@@ -45,7 +45,6 @@ function App() {
 
 	const [address, setAddress] = useState('')
 
-	console.log(karzinkaTovar, 'korzinkaTovar')
 	async function addBasket(id) {
 
 		if (!karzinkaTovar.some((item) => item.id === id)) {
