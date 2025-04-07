@@ -624,7 +624,7 @@ export default function Basket({
                   >
                     {isLoading ? 'Обработка...' : 
                       isNonWorkingHours 
-                        ? 'Заказ можно сделать с 11:00 до 22:00' 
+                        ? 'Заказ можно оформить с 11:00 до 22:00' 
                         : 'Заказать'
                     }
                   </button>

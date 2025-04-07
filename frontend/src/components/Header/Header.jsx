@@ -483,7 +483,7 @@ export default function Header({karzinkaTovar, isActive, setIsActive, token, han
                                         <div className={h.nav__admin}>
 
                                             <Link to={'/tovar'} onClick={handleLove} className={h.nav__admin_box} >
-                                                <img src={love} alt="svg" />
+                                                <img className={h.nav__admin_box_imgs} src={love} alt="svg" />
                                             </Link>
 
                                             <Link to={'/basket'}
@@ -500,7 +500,7 @@ export default function Header({karzinkaTovar, isActive, setIsActive, token, han
                                                 className={!adminka ? h.nav__admin_box : h.nav__admin_box__active}
 
                                             >
-                                                <img src={admin} alt="svg" />
+                                                <img className={h.nav__admin_box_imgs} src={admin} alt="svg" />
                                             </div>
 
                                             <div onClick={burgerActive} className={header ? [h.burger, h.burger_active_burger].join(' ') : [h.burger]}>
