@@ -56,9 +56,18 @@ function Footer() {
               <div className={f.footer__info_item}>
                 <p className={f.footer__info_item_title}>Контакты</p>
 
-                <p className={f.footer__info_item_mode}>
-                  <img src={icon_time} alt="icon" /> Режим работы с 11:00 до
-                  23:00
+                <p className={f.footer__info_itemDiv}>
+                  <span className={f.footer__info_item_mode}>
+                    <img src={icon_time} alt="icon" /> Режим работы с 11:00 до
+                    23:00
+                  </span>
+
+                  <Link
+                    className={f.footer__info_item_mail_text}
+                    to="https://t.me/tytedaa/" target="_blank"
+                    rel="noreferrer">
+                      <img src={telegram} alt="svg" />
+                  </Link>
                 </p>
 
                 <div className={f.footer__info_item_geo}>
@@ -115,13 +124,6 @@ function Footer() {
                     rel="noreferrer">
                       <img src={rrIcon} alt="svg" />
                   </Link>
-
-                  {/* <Link
-                    className={f.footer__info_item_mail_text}
-                    to="https://tyteda.ru/" target="_blank"
-                    rel="noreferrer">
-                      <img src={telegram} alt="svg" />
-                  </Link> */}
 
                   {/* <Link
                     className={f.footer__info_item_mail_text}
@@ -241,8 +243,6 @@ function Footer() {
                   </Link> */}
 
                 </div>
-
-
               </div>
             </div>
           </div>
@@ -264,23 +264,6 @@ function Footer() {
           </div>
         </div>
       </div>
-
-      {/* <div className={f.footer__bottom} >
-        <div className={h.container}>
-
-          <div className={f.bottom}>
-            <div className={f.bottom_text}>
-
-              <Link to={'/oplataprav'}> Правила оплаты</Link>
-              <Link to={'/oplatainfo'}> Оплата</Link>
-              <Link to={'/returninfo'}> Возврат</Link>
-
-            </div>
-          </div>
-        </div>
-      </div> */}
-
-
     </>
   );
 }

@@ -95,14 +95,12 @@ export default function Basket({
 }) {
   const [instrumentation, setInstrumentation] = useState(1);
   const [deliveryAmount, setDeliveryAmount] = useState(150);
-  const [countInfo, setCountInfo] = useState([]);
   const [name, setName] = useState('');
   const [mail, setMail] = useState('');
   const [delTime, setDelTime] = useState('');
   const [delTimeSum, setDelTimeSum] = useState('');
   const [oplata, setOplata] = useState('Оплата онлайн');
   const [addressError, setAddressError] = useState('');
-  const [cityError, setCityError] = useState(true);
   const [error, setError] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [goodDisc, setGoodsDisc] = useState('');
@@ -207,6 +205,11 @@ export default function Basket({
     try {
       if (!delTimeSum) {
         setError("Пожалуйста, укажите время доставки");
+        return;
+      }
+
+      if (!city || !street || !house) {
+        setError("Пожалуйста, заполните все обязательные поля адреса (Город, Улица, Дом)");
         return;
       }
   
@@ -409,7 +412,6 @@ export default function Basket({
   }, [fetchCartItems, fetchDeliveryAddress, setkarzinkaTovar]);
 
   const currentHour = new Date().getHours();
-  console.log(currentHour, 'time')
   const isNonWorkingHours = currentHour >= 23 || currentHour < 11;
 
   return (
