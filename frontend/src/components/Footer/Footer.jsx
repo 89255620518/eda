@@ -156,7 +156,7 @@ function Footer() {
                     <img
                       src={Logo}
                       alt="img"
-                      className={f.footer__info_port_imgs_img}
+                      className={f.footer__info_port_imgs_imgW}
                     />
                   </Link>
 
@@ -196,7 +196,7 @@ function Footer() {
                     <img
                       src={img10}
                       alt="img"
-                      className={f.footer__info_port_imgs_img}
+                      className={f.footer__info_port_imgs_imgW}
                     />
                   </Link>
 
