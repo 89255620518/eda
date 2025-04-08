@@ -1,5 +1,5 @@
 
-import { BrowserRouter, Navigate, Route, Routes, useNavigate, useParams } from 'react-router-dom'
+import { BrowserRouter, Route, Routes, useNavigate, useParams, useLocation } from 'react-router-dom'
 import React, { useRef } from 'react';
 import './index.scss';
 import Header from './components/Header/Header';
@@ -191,7 +191,6 @@ function App() {
 				}
 			}
 		}
-
 		setPostLoading(true); // Устанавливаем состояние загрузки
 	};
 

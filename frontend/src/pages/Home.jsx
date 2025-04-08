@@ -319,7 +319,7 @@ export default function Home({
 								для ваших сотрудников
 							</p>
 
-							<Link to={'https://corp-pitanie.tyteda.ru/'} className={s.home__content_button}>
+							<Link to={'/combo'} className={s.home__content_button}>
 								Подробнее
 							</Link>
 
@@ -765,7 +765,7 @@ export default function Home({
 			<section className={s.section__mycard} id='menu' style={{ cursor: 'pointer', overflowY: 'scroll' }} >
 				<div className={h.container} style={{ cursor: 'pointer', overflow: 'scroll' }}>
 					<div className={s.mycard} >
-						{postLoading ? (
+					{postLoading && postCard?.results ? (
 							postCard.results.map((info, index) => {
 								return (
 									<Card

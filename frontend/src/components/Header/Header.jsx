@@ -84,6 +84,7 @@ export default function Header({karzinkaTovar, isActive, setIsActive, token, han
   
     const handleKarzinka = () => {
       setkarzinka(prev => !prev)
+      setTimeout(() => window.location.reload(), 100);
     }
   
     const handleLove = () => {
@@ -331,7 +332,18 @@ export default function Header({karzinkaTovar, isActive, setIsActive, token, han
         }, 300)
       }
     }
-  
+    const handleScrollMenu = () => {
+      if (location.pathname === '/') {
+        handlePoiskCard();
+      } else {
+        navigate('/');
+        setTimeout(() => {
+          handlePoiskCard();
+        }, 300);
+      }
+    }
+   
+
     const toggleDropdown = () => {
       setIsOpen(!isOpen)
     }
@@ -487,14 +499,14 @@ export default function Header({karzinkaTovar, isActive, setIsActive, token, han
                                             </Link>
 
                                             <Link to={'/basket'}
-                                                    onClick={handleKarzinka}
-                                                    className={!karzinka ? h.nav__admin_box : h.nav__admin_box__active}
+                                                onClick={handleKarzinka}
+                                                className={!karzinka ? h.nav__admin_box : h.nav__admin_box__active}
                                                 >
-                                                    <img className={h.nav__admin_box_imgs} src={karzina} alt="svg" />
-                                                    {karzinkaTovar.length > 0 && (
-                                                      <p className={h.nav__admin_box_countKorzinas}>{karzinkaTovar.length}</p>
-                                                    )}
-                                                </Link>
+                                                <img className={h.nav__admin_box_imgs} src={karzina} alt="svg" />
+                                                {karzinkaTovar.length > 0 && (
+                                                  <p className={h.nav__admin_box_countKorzinas}>{karzinkaTovar.length}</p>
+                                                )}
+                                              </Link>
 
                                             <div onClick={adminkaActive}
                                                 className={!adminka ? h.nav__admin_box : h.nav__admin_box__active}
@@ -508,10 +520,7 @@ export default function Header({karzinkaTovar, isActive, setIsActive, token, han
                                             </div>
 
                                         </div>
-
                                     }
-
-
                                 </div>
 
 
@@ -526,7 +535,7 @@ export default function Header({karzinkaTovar, isActive, setIsActive, token, han
                                 <div className="h.nav__right">
                                     <div className={h.nav__rightt}>
 
-                                        <div className={h.mobail_menu} onClick={() => handlePoiskCard('')}>
+                                        <div className={h.mobail_menu} onClick={() => handleScrollMenu()}>
                                             <p>Меню</p>
                                         </div>
 

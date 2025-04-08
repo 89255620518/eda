@@ -1726,6 +1726,15 @@
     font-weight: 800;
     padding: 10px;
 
+    &:hover {
+        cursor: pointer;
+        color: #FFEA2D;
+    }
+
+    &:active {
+        cursor: grabbing;
+    }
+
 }
 
 @media (max-width: 660px) {
