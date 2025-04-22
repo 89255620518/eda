@@ -61,13 +61,6 @@ function Footer() {
                     <img src={icon_time} alt="icon" /> Режим работы с 11:00 до
                     23:00
                   </span>
-
-                  <Link
-                    className={f.footer__info_item_mail_text}
-                    to="https://t.me/tytedaa/" target="_blank"
-                    rel="noreferrer">
-                      <img src={telegram} alt="svg" />
-                  </Link>
                 </p>
 
                 <div className={f.footer__info_item_geo}>
@@ -106,7 +99,7 @@ function Footer() {
                 <div className={f.footer__info_item_mail}>
                   <Link
                     className={f.footer__info_item_mail_text}
-                    to="https://tyteda.ru/" target="_blank"
+                    to="https://vk.com/tyted_a" target="_blank"
                     rel="noreferrer">
                       <img src={vkIcon} alt="svg" />
                   </Link>
@@ -120,10 +113,17 @@ function Footer() {
 
                   <Link
                     className={f.footer__info_item_mail_text}
+                    to="https://t.me/tytedaa/" target="_blank"
+                    rel="noreferrer">
+                      <img src={telegram} alt="svg" />
+                  </Link>
+
+                  {/* <Link
+                    className={f.footer__info_item_mail_text}
                     to="https://tyteda.ru/" target="_blank"
                     rel="noreferrer">
                       <img src={rrIcon} alt="svg" />
-                  </Link>
+                  </Link> */}
 
                   {/* <Link
                     className={f.footer__info_item_mail_text}
