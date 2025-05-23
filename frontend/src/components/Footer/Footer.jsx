@@ -74,7 +74,7 @@ function Footer() {
                   <div className={f.footer__info_item_contacts_tel}>
                     <img src={tel} alt="svg" />
                     <Link to="tel:+7(968)091-55-53">+7 (968) 091-55-53</Link>
-                    <Link to="tel:+7(968)091-55-54">+7 (968) 091-55-53</Link>
+                    <Link to="tel:+7(968)091-55-54">+7 (968) 091-55-54</Link>
                   </div>
                 </div>
 

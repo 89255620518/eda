@@ -648,7 +648,7 @@ export default function Header({karzinkaTovar, isActive, setIsActive, token, han
                                                 </svg>
 
 
-                                                <a href="tel:+79680915553" className={h.bottomContainer__phone__text} >+7 (968) 091-55-53</a>
+                                                <a href="tel:+79680915553" className={h.bottomContainer__phone__text} >+7(968)0915553</a>
 
                                             </a>
 
@@ -800,7 +800,7 @@ export default function Header({karzinkaTovar, isActive, setIsActive, token, han
                                         </p>
 
                                         <input type="tel" className={h.nav__danniy__form__label__input}
-                                            placeholder='+7 (999) 123-45-67'
+                                            placeholder='+7 (968) 091-55-53'
 
                                             value={phoneTel}
                                             onChange={(event) => setPhoneTel(event.target.value)}
