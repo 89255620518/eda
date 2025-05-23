@@ -405,7 +405,7 @@ export default function Header({karzinkaTovar, isActive, setIsActive, token, han
 
                                     <input
                                         type='text'
-                                        placeholder='Реутовских Ополченцев д 14, кв. 551'
+                                        placeholder='Салтыковская д 49'
                                         className={h.address__form__input}
                                         value={address} onChange={(e) => setAddress(e.target.value)}
                                     />
@@ -648,7 +648,7 @@ export default function Header({karzinkaTovar, isActive, setIsActive, token, han
                                                 </svg>
 
 
-                                                <a href="tel:+79680915553" className={h.bottomContainer__phone__text} >8 (968) 091-55-53</a>
+                                                <a href="tel:+79680915553" className={h.bottomContainer__phone__text} >+7 (968) 091-55-53</a>
 
                                             </a>
 

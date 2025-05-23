@@ -131,11 +131,11 @@ export default function OplataPrav () {
                                     </tr>
                                     <tr>
                                         <td className={o.td}>Почтовый адрес:</td>
-                                        <td className={o.td}>г. Москва, ул. Сталеваров, д. 14, корпус 1</td>
+                                        <td className={o.td}>г. Москва, ул. Салтыковская, д. 49, корпус 1</td>
                                     </tr>
                                     <tr>
                                         <td className={o.td}>Физический адрес:</td>
-                                        <td className={o.td}>г. Москва, ул. Сталеваров, д. 14, корпус 1</td>
+                                        <td className={o.td}>г. Москва, ул. Салтыковская, д. 49, корпус 1</td>
                                     </tr>
                                     <tr>
                                         <td className={o.td}>Юридический адрес:</td>

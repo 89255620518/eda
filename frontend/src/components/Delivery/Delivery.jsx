@@ -50,7 +50,8 @@ export default function Delivery () {
         <div className={d.delivery__map}>
 
             {/* <iframe src="https://yandex.ru/map-widget/v1/?um=constructor%3A75791a82fb35f4aeb7e063ee72bd63894f7b70fdf2d5c9a962d9509054f61982&amp;source=constructor" width="100%" height="626" frameborder="0"></iframe> */}
-            <iframe className={d.delivery__map_iframe} src="https://yandex.ru/map-widget/v1/?um=constructor%3Ae9be772e0a333cc7e3337a0125a4bb2b0291916efeffbea32620491728b9539b&amp;source=constructor" width="803" height="524" frameborder="0"></iframe>
+            {/* <iframe className={d.delivery__map_iframe} src="https://yandex.ru/map-widget/v1/?um=constructor%3Ae9be772e0a333cc7e3337a0125a4bb2b0291916efeffbea32620491728b9539b&amp;source=constructor" width="803" height="524" frameborder="0"></iframe> */}
+            <iframe className={d.delivery__map_iframe} src="https://yandex.ru/map-widget/v1/?um=constructor%3Ae9be772e0a333cc7e3337a0125a4bb2b0291916efeffbea32620491728b9539b&amp;source=constructor" width="320" height="263" frameborder="0"></iframe>
 
         </div>
 
@@ -65,7 +66,7 @@ export default function Delivery () {
         <div className={d.delivery__footer__info}>
 
             <p className={d.delivery__footer__info__text}>
-            Адрес: г. Москва, Сталеваров ул., д.14, корпус 1
+            Адрес: г. Москва, Салтыковская ул., д.49
             </p>
 
             <p className={d.delivery__footer__info__text}>
@@ -73,7 +74,7 @@ export default function Delivery () {
             </p>
 
             <p className={d.delivery__footer__info__text}>
-            Телефон: +7 (495) 139-64-44
+            Телефон: +7 (968) 091-55-53, +7 (968) 091-55-54
             </p>
 
         </div>

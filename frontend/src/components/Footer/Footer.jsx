@@ -66,7 +66,7 @@ function Footer() {
                 <div className={f.footer__info_item_geo}>
                   <img src={Geol} alt="svg" />
                   <p className={f.footer__info_item_geo_text}>
-                    г. Москва, ул. Сталеваров, д. 14, корпус 1
+                    г. Москва, ул. Салтыковская, д. 49
                   </p>
                 </div>
 
@@ -74,6 +74,7 @@ function Footer() {
                   <div className={f.footer__info_item_contacts_tel}>
                     <img src={tel} alt="svg" />
                     <Link to="tel:+7(968)091-55-53">+7 (968) 091-55-53</Link>
+                    <Link to="tel:+7(968)091-55-54">+7 (968) 091-55-53</Link>
                   </div>
                 </div>
 
