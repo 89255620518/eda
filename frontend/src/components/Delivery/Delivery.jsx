@@ -33,13 +33,6 @@ export default function Delivery () {
                     <p className={d.box__title}>Зона</p>
                     <p className={d.box__text}> - 150 руб</p>
                 </div>
-{/* 
-                <div className={d.delivery__info__center__one}>
-                    <div className={d.box__two}></div>
-                    <p className={d.box__titleTwo}>Зона 2</p>
-                    <p  className={d.box__text}> - 200 руб</p>
-                </div> */}
-
             </div>
 
             <p className={d.delivery__info__title}>Время доставки </p>
@@ -54,17 +47,14 @@ export default function Delivery () {
             <iframe className={d.delivery__map_iframe} src="https://yandex.ru/map-widget/v1/?um=constructor%3Ae9be772e0a333cc7e3337a0125a4bb2b0291916efeffbea32620491728b9539b&amp;source=constructor" width="320" height="263" frameborder="0"></iframe>
 
         </div>
-
     </div>
 
     <div className={d.delivery__footer}>
-        
         <p className={d.delivery__footer__title}>
         вы можете забрать свой заказ сами
         </p>
 
         <div className={d.delivery__footer__info}>
-
             <p className={d.delivery__footer__info__text}>
             Адрес: г. Москва, Салтыковская ул., д.49
             </p>
