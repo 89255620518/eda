@@ -56,7 +56,7 @@ export default function Delivery () {
 
         <div className={d.delivery__footer__info}>
             <p className={d.delivery__footer__info__text}>
-            Адрес: г. Москва, Салтыковская ул., д.49
+            Адрес: г. Москва, Салтыковская ул., д.49а
             </p>
 
             <p className={d.delivery__footer__info__text}>

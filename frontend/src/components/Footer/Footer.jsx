@@ -66,7 +66,7 @@ function Footer() {
                 <div className={f.footer__info_item_geo}>
                   <img src={Geol} alt="svg" />
                   <p className={f.footer__info_item_geo_text}>
-                    г. Москва, ул. Салтыковская, д. 49
+                    г. Москва, ул. Салтыковская, д. 49а
                   </p>
                 </div>
 
@@ -147,7 +147,7 @@ function Footer() {
                     />
                   </Link>
 
-                  <Link to="https://шашландия.рф/" target="_blank">
+                  <Link to="https://shashlandia.ru/" target="_blank">
                     <img
                       src={img1}
                       alt="img"
@@ -171,11 +171,11 @@ function Footer() {
                     />
                   </Link>
 
-                  <Link to="https://poyuvsegda.ru/" target="_blank">
+                  <Link to="https://dostavka-pominki.ru/" target="_blank">
                     <img
-                      src={img9}
+                      src={img10}
                       alt="img"
-                      className={f.footer__info_port_imgs_img}
+                      className={f.footer__info_port_imgs_imgW}
                     />
                   </Link>
 
@@ -195,9 +195,9 @@ function Footer() {
                     />
                   </Link>
 
-                  <Link to="https://pominki-dostavka.ru/" target="_blank">
+                  <Link to="https://dali-khinkali.ru/" target="_blank">
                     <img
-                      src={img10}
+                      src={dal}
                       alt="img"
                       className={f.footer__info_port_imgs_imgW}
                     />
@@ -219,15 +219,15 @@ function Footer() {
                     />
                   </Link> */}
 
-                  <Link to="https://dali-khinkali.ru/" target="_blank">
+                  <Link to="https://poyuvsegda.ru/" target="_blank">
                     <img
-                      src={dal}
+                      src={img9}
                       alt="img"
-                      className={f.footer__info_port_imgs_imgW}
+                      className={f.footer__info_port_imgs_img}
                     />
                   </Link>
 
-                  <Link to="https://corp-pitanie.tyteda.ru/" target="_blank">
+                  <Link className={f.footer__info_port_imgs_imgLin} to="https://corp-pitanie.tyteda.ru/" target="_blank">
                     <img
                       src={img8}
                       alt="img"
