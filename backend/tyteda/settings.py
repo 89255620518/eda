@@ -87,7 +87,7 @@ else:
             'NAME': 'tyteda',
             'USER': 'tyteda_user',
             'PASSWORD': '20031956',
-            'HOST': '62.109.24.28',
+            'HOST': 'db',
             'PORT': '5432'
         }
     }
