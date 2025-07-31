@@ -17,7 +17,7 @@ if DEBUG:
 else:
     ALLOWED_HOSTS = [
         'tyteda.ru',
-        '89.108.79.12',
+        '62.109.24.28',
     ]
 
 
@@ -87,7 +87,7 @@ else:
             'NAME': 'tyteda',
             'USER': 'tyteda_user',
             'PASSWORD': '20031956',
-            'HOST': '89.108.79.12',
+            'HOST': '62.109.24.28',
             'PORT': '5432'
         }
     }
