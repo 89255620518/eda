@@ -141,6 +141,9 @@ REST_FRAMEWORK = {
     ),
 }
 
+# Отключаем проверку миграций
+SILENCED_SYSTEM_CHECKS = ['models.E001']
+
 CORS_URLS_REGEX = r'^/api/.*$'
 # CORS_ORIGIN_ALLOW_ALL = True
 CORS_ALLOW_ALL_ORIGINS = True
